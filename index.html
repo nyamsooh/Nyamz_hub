@@ -3,13 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>NYAMZ HUB</title>
 
 <style>
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
@@ -22,7 +19,7 @@ header {
     background: #800020;
     color: white;
     text-align: center;
-    padding: 25px 15px;
+    padding: 22px 12px;
 }
 
 .logo {
@@ -31,105 +28,92 @@ header {
     letter-spacing: 3px;
 }
 
-.tagline {
-    margin: 8px 0;
-    color: #f7e8d7;
-}
+.tagline { margin: 7px; }
 
 .creator {
-    font-size: 13px;
     color: #D4AF77;
-    letter-spacing: 1px;
-}
-
-.welcome {
-    text-align: center;
-    padding: 65px 20px 35px;
-}
-
-.welcome h1 {
-    font-size: 32px;
-    margin-bottom: 12px;
-}
-
-.welcome p {
-    color: #66545a;
-    line-height: 1.6;
-}
-
-.buttons {
-    margin-top: 25px;
-}
-
-button {
-    border: none;
-    padding: 14px 25px;
-    border-radius: 9px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    margin: 6px;
-}
-
-.primary {
-    background: #046B45;
-    color: white;
-}
-
-.secondary {
-    background: white;
-    color: #800020;
-    border: 2px solid #800020;
+    font-size: 13px;
 }
 
 .container {
-    padding: 20px;
-    max-width: 600px;
+    max-width: 750px;
     margin: auto;
+    padding: 18px;
 }
 
 .card {
     background: white;
     padding: 20px;
-    margin-bottom: 15px;
+    margin: 13px 0;
     border-radius: 14px;
     box-shadow: 0 2px 8px #ddd;
 }
 
-.card h2 {
-    color: #046B45;
-}
+h2, h3 { color: #046B45; }
 
-input, select {
-    width: 100%;
-    padding: 13px;
-    margin: 9px 0;
-    border: 1px solid #ccc;
-    border-radius: 8px;
+button {
+    background: #046B45;
+    color: white;
+    border: none;
+    padding: 13px 18px;
+    border-radius: 9px;
     font-size: 15px;
+    margin: 5px;
+    cursor: pointer;
 }
 
-.hidden {
-    display: none;
+.item {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: white;
+    color: #800020;
+    border: 1px solid #e2dada;
+    padding: 15px;
+    margin: 9px 0;
+    border-radius: 9px;
 }
 
-.message {
+.item:hover {
+    background: #f0f8f2;
+}
+
+.hidden { display: none; }
+
+.note {
+    background: #f0f8f2;
+    padding: 16px;
+    border-left: 5px solid #046B45;
+    border-radius: 8px;
+    line-height: 1.7;
+    margin: 12px 0;
+}
+
+.diagram {
+    background: #fff7e8;
+    padding: 20px;
+    border-radius: 10px;
     text-align: center;
-    color: #046B45;
-    font-weight: bold;
+    line-height: 2;
+}
+
+input[type="radio"] {
+    margin: 10px;
 }
 
 footer {
-    text-align: center;
-    padding: 25px;
     background: #800020;
     color: white;
-    margin-top: 35px;
+    text-align: center;
+    padding: 22px;
+    margin-top: 30px;
 }
 
-footer p {
-    margin: 7px;
+.small {
+    font-size: 13px;
+    color: #666;
 }
+
 </style>
 </head>
 
@@ -141,158 +125,494 @@ footer p {
     <p class="creator">Created by Alaine Muthoni</p>
 </header>
 
-<section class="welcome" id="welcome">
+<main class="container">
 
-    <h1>Welcome to NYAMZ HUB!</h1>
+<!-- WELCOME -->
 
-    <p>
-        Your school space for learning, sharing ideas
-        and connecting with classmates.
-    </p>
-
-    <div class="buttons">
-        <button class="primary" onclick="showLogin()">
-            Login
-        </button>
-
-        <button class="secondary" onclick="showRegister()">
-            Register
-        </button>
+<section id="welcome">
+    <div class="card" style="text-align:center;padding:40px 20px;">
+        <h1>Welcome to NYAMZ HUB!</h1>
+        <p>Your digital learning space.</p>
+        <p>Explore. Discover. Understand.</p>
+        <button onclick="show('grades')">START LEARNING →</button>
     </div>
 
+    <div class="card">
+        <h2>📚 Your Learning Library</h2>
+        <p>Find subjects, explore topics, read notes and test your knowledge.</p>
+    </div>
 </section>
 
-<div class="container">
+<!-- GRADES -->
 
-    <section id="login" class="card hidden">
+<section id="grades" class="hidden">
+    <button onclick="show('welcome')">← Home</button>
+    <h2>Choose Your Grade</h2>
 
-        <h2>Welcome Back!</h2>
+    <button class="item" onclick="chooseGrade(7)">📘 Grade 7</button>
+    <button class="item" onclick="chooseGrade(8)">📗 Grade 8</button>
+    <button class="item" onclick="chooseGrade(9)">📙 Grade 9</button>
+</section>
 
-        <p>This is a preview. Real accounts aren't available yet.</p>
+<!-- SUBJECTS -->
 
-        <button class="primary" onclick="showHome()">
-            Explore NYAMZ HUB
-        </button>
+<section id="subjects" class="hidden">
+    <button onclick="show('grades')">← Grades</button>
+    <h2 id="gradeHeading"></h2>
+    <p>Select a learning area.</p>
+    <div id="subjectList"></div>
+</section>
 
-        <button class="secondary" onclick="goBack()">
-            Back
-        </button>
+<!-- TOPICS -->
 
-    </section>
+<section id="topics" class="hidden">
+    <button onclick="show('subjects')">← Subjects</button>
+    <h2 id="subjectHeading"></h2>
+    <p>Choose a topic to explore.</p>
+    <div id="topicList"></div>
+</section>
 
-    <section id="register" class="card hidden">
+<!-- LESSON -->
 
-        <h2>Join NYAMZ HUB</h2>
+<section id="lesson" class="hidden">
+    <button onclick="show('topics')">← Topics</button>
 
-        <p>Try the registration preview.</p>
+    <h2 id="lessonTitle"></h2>
 
-        <input
-            type="text"
-            id="nickname"
-            placeholder="Choose a nickname"
-            maxlength="20"
-        >
+    <div class="card">
+        <h3>📖 LESSON NOTES</h3>
+        <div id="lessonNotes" class="note"></div>
 
-        <select id="grade">
-            <option value="">Select your grade</option>
-            <option>Grade 7</option>
-            <option>Grade 8</option>
-            <option>Grade 9</option>
-        </select>
+        <h3>🖼️ DIAGRAMS AND ILLUSTRATIONS</h3>
+        <div id="lessonDiagram" class="diagram"></div>
 
-        <button class="primary" onclick="register()">
-            Continue
-        </button>
+        <h3>🧠 REMEMBER THIS!</h3>
+        <div id="lessonMemory" class="note"></div>
 
-        <button class="secondary" onclick="goBack()">
-            Back
-        </button>
+        <h3>✍️ REVISION QUESTIONS</h3>
+        <div id="lessonRevision" class="note"></div>
 
-        <p class="message" id="registerMessage"></p>
+        <h3>🎯 PRACTICE QUIZ</h3>
+        <div id="lessonQuiz" class="note"></div>
 
-    </section>
+        <button onclick="checkQuiz()">CHECK ANSWER</button>
+        <p id="quizResult"></p>
+    </div>
+</section>
 
-    <section id="home" class="hidden">
+<!-- OTHER FEATURES -->
 
-        <div class="card">
-            <h2>📚 Class Notes</h2>
-            <p>Find and explore learning materials.</p>
-            <button class="primary">Explore</button>
-        </div>
+<section id="other" class="hidden">
+    <button onclick="show('welcome')">← Home</button>
+    <h2 id="otherTitle"></h2>
+    <div class="card">
+        <p id="otherText"></p>
+    </div>
+</section>
 
-        <div class="card">
-            <h2>📝 Homework</h2>
-            <p>Keep track of assignments and schoolwork.</p>
-            <button class="primary">Explore</button>
-        </div>
-
-        <div class="card">
-            <h2>📢 Announcements</h2>
-            <p>Stay updated with important school news.</p>
-            <button class="primary">Explore</button>
-        </div>
-
-        <div class="card">
-            <h2>💬 Student Community</h2>
-            <p>Share ideas, interests and make new friends.</p>
-            <button class="primary">Explore</button>
-        </div>
-
-    </section>
-
-</div>
+</main>
 
 <footer>
-    <p>NYAMZ HUB</p>
+    <h3 style="color:white;">NYAMZ HUB 💚</h3>
     <p>Learn. Connect. Belong.</p>
-    <p>Created by Alaine Muthoni 💚</p>
+    <p>Created by Alaine Muthoni</p>
     <p>© 2026 NYAMZ HUB</p>
 </footer>
 
 <script>
 
-function hideAll() {
-    document.getElementById("welcome").classList.add("hidden");
-    document.getElementById("login").classList.add("hidden");
-    document.getElementById("register").classList.add("hidden");
-    document.getElementById("home").classList.add("hidden");
+const curriculum = {
+
+7: [
+"English",
+"Kiswahili",
+"Mathematics",
+"Integrated Science",
+"Social Studies",
+"Agriculture",
+"Pre-Technical Studies",
+"Creative Arts and Sports",
+"Christian Religious Education",
+"Hindu Religious Education",
+"Islamic Religious Education",
+"Arabic",
+"French",
+"German",
+"Indigenous Language",
+"Mandarin"
+],
+
+8: [
+"English",
+"Kiswahili",
+"Mathematics",
+"Integrated Science",
+"Social Studies",
+"Agriculture",
+"Pre-Technical Studies",
+"Creative Arts and Sports",
+"Christian Religious Education",
+"Hindu Religious Education",
+"Islamic Religious Education",
+"Arabic",
+"French",
+"German",
+"Indigenous Language",
+"Mandarin"
+],
+
+9: [
+"English",
+"Kiswahili",
+"Mathematics",
+"Integrated Science",
+"Social Studies",
+"Agriculture",
+"Pre-Technical Studies",
+"Creative Arts and Sports",
+"Hindu Religious Education",
+"Islamic Religious Education",
+"Arabic",
+"French",
+"German",
+"Indigenous Language",
+"Mandarin"
+]
+
+};
+
+let currentGrade = 8;
+let currentSubject = "";
+let currentAnswer = "";
+
+const scienceTopics = [
+"Elements and Compounds",
+"Physical and Chemical Changes",
+"Classes of Fire",
+"The Cell",
+"Movement of Materials In and Out of the Cell",
+"Reproduction in Human Beings",
+"Transformation of Energy",
+"Pressure"
+];
+
+const scienceLessons = {
+
+"Elements and Compounds": {
+notes: `
+<strong>What is an element?</strong><br>
+An element is a pure substance made up of only one type of atom.<br><br>
+Examples include oxygen, iron, gold and carbon.<br><br>
+
+<strong>What is a compound?</strong><br>
+A compound is a substance formed when two or more different elements chemically combine.<br><br>
+Examples include water (H₂O), carbon dioxide (CO₂) and sodium chloride (NaCl).<br><br>
+
+<strong>Fun fact:</strong> Water contains hydrogen and oxygen, but water behaves differently from either element on its own!
+`,
+diagram: `
+HYDROGEN + OXYGEN<br>
+↓ Chemical combination<br>
+<strong>WATER (H₂O)</strong>
+`,
+memory: "ELEMENT = one type of atom. COMPOUND = different elements chemically combined.",
+revision: "1. Define an element.<br>2. Define a compound.<br>3. Give two examples of compounds.",
+question: "Which one is a compound?",
+options: ["Gold", "Water", "Oxygen"],
+answer: "Water"
+},
+
+"Physical and Chemical Changes": {
+notes: `
+A physical change affects the appearance or state of a substance without producing a new substance.<br><br>
+
+Examples:<br>
+• Melting ice<br>
+• Cutting paper<br>
+• Dissolving sugar in water<br><br>
+
+A chemical change produces one or more new substances.<br><br>
+
+Examples:<br>
+• Rusting iron<br>
+• Burning wood<br>
+• Cooking an egg
+`,
+diagram: `
+ICE → WATER → WATER VAPOUR<br>
+Physical changes<br><br>
+IRON → RUST<br>
+Chemical change
+`,
+memory: "Physical change: no new substance. Chemical change: a new substance forms.",
+revision: "1. What is a physical change?<br>2. Give two chemical changes.",
+question: "Which is a chemical change?",
+options: ["Melting ice", "Rusting iron", "Cutting paper"],
+answer: "Rusting iron"
+},
+
+"Classes of Fire": {
+notes: `
+Fires are classified according to the materials involved.<br><br>
+
+Class A: Ordinary solid materials such as wood and paper.<br>
+Class B: Flammable liquids.<br>
+Class C: Flammable gases.<br>
+Class D: Combustible metals.<br><br>
+
+Always raise the alarm and move to safety if a fire occurs. Do not attempt to fight a dangerous fire yourself.
+`,
+diagram: `
+CLASS A → Ordinary solids<br>
+CLASS B → Flammable liquids<br>
+CLASS C → Flammable gases<br>
+CLASS D → Combustible metals
+`,
+memory: "Different materials create different fire hazards. Safety comes first.",
+revision: "1. What is a Class A fire?<br>2. Give an example of a Class B fire.",
+question: "Which class involves ordinary solid materials?",
+options: ["Class A", "Class B", "Class D"],
+answer: "Class A"
+},
+
+"The Cell": {
+notes: `
+A cell is the basic structural and functional unit of life.<br><br>
+
+The main parts of a typical cell include:<br><br>
+
+<strong>Cell membrane:</strong> Controls movement of substances into and out of the cell.<br><br>
+
+<strong>Cytoplasm:</strong> Where many cell activities take place.<br><br>
+
+<strong>Nucleus:</strong> Controls cell activities and contains genetic material.<br><br>
+
+Plant cells also have a cell wall, chloroplasts and a large permanent vacuole.
+`,
+diagram: `
+SIMPLIFIED PLANT CELL<br><br>
+┌────────────────────┐<br>
+│ CELL WALL          │<br>
+│  ┌──────────────┐  │<br>
+│  │ Cytoplasm    │  │<br>
+│  │  ● Nucleus   │  │<br>
+│  │  Vacuole     │  │<br>
+│  └──────────────┘  │<br>
+└────────────────────┘
+`,
+memory: "Nucleus = control centre. Cell membrane = gatekeeper. Cytoplasm = activity area.",
+revision: "1. What is a cell?<br>2. State two functions of the cell membrane.<br>3. Name two structures found in plant cells.",
+question: "Which part controls cell activities?",
+options: ["Nucleus", "Cell wall", "Vacuole"],
+answer: "Nucleus"
+},
+
+"Movement of Materials In and Out of the Cell": {
+notes: `
+Cells need substances such as oxygen and water to survive.<br><br>
+
+<strong>Diffusion</strong> is the movement of particles from a region of higher concentration to a region of lower concentration.<br><br>
+
+<strong>Osmosis</strong> is the movement of water molecules through a selectively permeable membrane from a dilute solution to a more concentrated solution.<br><br>
+
+These processes help cells exchange materials with their surroundings.
+`,
+diagram: `
+HIGH CONCENTRATION<br>
+● ● ● ● ● ●<br>
+↓ Diffusion<br>
+LOW CONCENTRATION<br>
+● ●
+`,
+memory: "Diffusion involves particles spreading out. Osmosis involves water moving through a selectively permeable membrane.",
+revision: "1. Define diffusion.<br>2. Define osmosis.",
+question: "What moves during osmosis?",
+options: ["Water molecules", "Sound waves", "Light rays"],
+answer: "Water molecules"
+},
+
+"Reproduction in Human Beings": {
+notes: `
+Reproduction is the biological process through which living organisms produce offspring.<br><br>
+
+In human beings, reproduction involves the male and female reproductive systems.<br><br>
+
+The male reproductive system produces sperm cells. The female reproductive system produces ova (egg cells) and supports the development of a baby during pregnancy.<br><br>
+
+Fertilisation occurs when a sperm cell joins with an egg cell.
+`,
+diagram: `
+SPERM CELL + EGG CELL<br>
+↓<br>
+FERTILISATION<br>
+↓<br>
+ZYGOTE
+`,
+memory: "Fertilisation is the joining of a sperm cell and an egg cell.",
+revision: "1. Define reproduction.<br>2. What is fertilisation?<br>3. What is a zygote?",
+question: "What is the first cell formed after fertilisation called?",
+options: ["Zygote", "Tissue", "Organ"],
+answer: "Zygote"
+},
+
+"Transformation of Energy": {
+notes: `
+Energy transformation is the changing of energy from one form to another.<br><br>
+
+Examples:<br>
+• Electric bulb: Electrical energy → Light and heat energy.<br>
+• Fan: Electrical energy → Movement and sound energy.<br>
+• Solar panel: Light energy → Electrical energy.<br><br>
+
+Energy is not created or destroyed. It changes from one form to another.
+`,
+diagram: `
+ELECTRICAL ENERGY<br>
+↓<br>
+ELECTRIC BULB<br>
+↓<br>
+LIGHT + HEAT ENERGY
+`,
+memory: "Energy changes form. It does not simply disappear.",
+revision: "1. Define energy transformation.<br>2. Give two examples.",
+question: "What energy transformation occurs in a solar panel?",
+options: ["Light to electrical", "Sound to heat", "Heat to sound"],
+answer: "Light to electrical"
+},
+
+"Pressure": {
+notes: `
+Pressure is the force acting per unit area.<br><br>
+
+<strong>Formula:</strong><br>
+Pressure = Force ÷ Area<br><br>
+
+The SI unit of pressure is the pascal (Pa).<br><br>
+
+Pressure increases when force increases, if the area stays the same.<br><br>
+
+Pressure also increases when area decreases, if the force stays the same.<br><br>
+
+Example: A sharp pin has a small tip area, producing greater pressure.
+`,
+diagram: `
+PRESSURE = FORCE ÷ AREA<br><br>
+Same force + smaller area<br>
+= Greater pressure
+`,
+memory: "Smaller area means greater pressure when force stays the same.",
+revision: "1. Define pressure.<br>2. State its SI unit.<br>3. Write the formula.",
+question: "What is the SI unit of pressure?",
+options: ["Pascal", "Metre", "Kilogram"],
+answer: "Pascal"
 }
 
-function showLogin() {
-    hideAll();
-    document.getElementById("login").classList.remove("hidden");
+};
+
+function show(id) {
+    document.querySelectorAll("main > section").forEach(s => {
+        s.classList.add("hidden");
+    });
+
+    document.getElementById(id).classList.remove("hidden");
+    window.scrollTo(0,0);
 }
 
-function showRegister() {
-    hideAll();
-    document.getElementById("register").classList.remove("hidden");
+function chooseGrade(grade) {
+    currentGrade = grade;
+
+    document.getElementById("gradeHeading").textContent =
+        "Grade " + grade + " Learning Areas";
+
+    const list = document.getElementById("subjectList");
+    list.innerHTML = "";
+
+    curriculum[grade].forEach(subject => {
+        const button = document.createElement("button");
+        button.className = "item";
+        button.textContent = "📚 " + subject;
+        button.onclick = () => chooseSubject(subject);
+        list.appendChild(button);
+    });
+
+    show("subjects");
 }
 
-function showHome() {
-    hideAll();
-    document.getElementById("home").classList.remove("hidden");
+function chooseSubject(subject) {
+    currentSubject = subject;
+
+    document.getElementById("subjectHeading").textContent =
+        "Grade " + currentGrade + " • " + subject;
+
+    const list = document.getElementById("topicList");
+    list.innerHTML = "";
+
+    if (currentGrade === 8 && subject === "Integrated Science") {
+        scienceTopics.forEach(topic => {
+            const button = document.createElement("button");
+            button.className = "item";
+            button.textContent = "🔬 " + topic;
+            button.onclick = () => openLesson(topic);
+            list.appendChild(button);
+        });
+    } else {
+        list.innerHTML = `
+        <div class="card">
+            <h3>📖 Learning content coming soon</h3>
+            <p>Topics and learning materials for this subject are being prepared against the official KICD curriculum.</p>
+            <p>We will add notes, diagrams, revision questions and quizzes here.</p>
+            <a href="https://kicd.ac.ke/cbc-materials/curriculum-designs/junior-school-designs/" target="_blank">
+            View official KICD curriculum designs
+            </a>
+        </div>`;
+    }
+
+    show("topics");
 }
 
-function goBack() {
-    hideAll();
-    document.getElementById("welcome").classList.remove("hidden");
+function openLesson(topic) {
+    const lesson = scienceLessons[topic];
+
+    document.getElementById("lessonTitle").textContent = topic;
+    document.getElementById("lessonNotes").innerHTML = lesson.notes;
+    document.getElementById("lessonDiagram").innerHTML = lesson.diagram;
+    document.getElementById("lessonMemory").innerHTML = lesson.memory;
+    document.getElementById("lessonRevision").innerHTML = lesson.revision;
+
+    currentAnswer = lesson.answer;
+
+    let quiz = "<p>" + lesson.question + "</p>";
+
+    lesson.options.forEach(option => {
+        quiz += `
+        <label style="display:block;padding:6px;">
+        <input type="radio" name="quizAnswer" value="${option}">
+        ${option}
+        </label>`;
+    });
+
+    document.getElementById("lessonQuiz").innerHTML = quiz;
+    document.getElementById("quizResult").textContent = "";
+
+    show("lesson");
 }
 
-function register() {
+function checkQuiz() {
+    const answer = document.querySelector('input[name="quizAnswer"]:checked');
+    const result = document.getElementById("quizResult");
 
-    const nickname = document.getElementById("nickname").value.trim();
-    const grade = document.getElementById("grade").value;
-
-    const message = document.getElementById("registerMessage");
-
-    if (!nickname || !grade) {
-        message.textContent = "Please enter a nickname and select your grade.";
+    if (!answer) {
+        result.textContent = "Choose an answer first!";
         return;
     }
 
-    message.textContent = "Welcome, " + nickname + "!";
-
-    setTimeout(showHome, 1200);
+    if (answer.value === currentAnswer) {
+        result.textContent = "🎉 Correct! Excellent work!";
+        result.style.color = "#046B45";
+    } else {
+        result.textContent = "Not quite! Try again.";
+        result.style.color = "#800020";
+    }
 }
 
 </script>
