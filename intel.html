@@ -7,216 +7,339 @@
 
 <style>
 :root {
---wine: #800020;
---deep: #520016;
---pink: #f4b6cf;
---gold: #d5ad55;
---ivory: #fffaf0;
+    --wine: #800020;
+    --deep: #520016;
+    --pink: #f4b6cf;
+    --gold: #d5ad55;
+    --ivory: #fffaf0;
+    --white: #ffffff;
+    --grey: #777;
 }
 
 * {
-box-sizing: border-box;
+    box-sizing: border-box;
 }
 
 body {
-margin: 0;
-background: var(--ivory);
-color: #29232a;
-font-family: Arial, sans-serif;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--ivory);
+    color: var(--deep);
 }
 
 button, input, select, textarea {
-font: inherit;
+    font: inherit;
 }
 
 button {
-border: 0;
-border-radius: 10px;
-padding: 11px 15px;
-background: var(--wine);
-color: white;
-cursor: pointer;
-font-weight: bold;
+    cursor: pointer;
 }
 
-button.secondary {
-background: #eee2e5;
-color: var(--wine);
-}
-
-button.danger {
-background: #9e2424;
-}
-function register() {
-    const nickname = document.getElementById("nickname").value.trim();
-    const grade = document.getElementById("grade").value;
-
-    if (!nickname || !grade) {
-        document.getElementById("authMessage").textContent =
-            "Please enter your nickname and grade.";
-        return;
-    }
-
-    currentNickname = nickname;
-    currentGrade = grade;
-
-    localStorage.setItem("nyamzNickname", nickname);
-    localStorage.setItem("nyamzGrade", grade);
-
-    document.getElementById("auth").classList.add("hidden");
-    document.getElementById("website").classList.remove("hidden");
-
-    document.getElementById("welcome").textContent =
-        "Welcome, " + nickname + "!";
-
-    updateDashboard();
-}
 .hidden {
-display: none !important;
+    display: none !important;
 }
 
-.wrap {
-max-width: 1050px;
-margin: auto;
-padding: 18px;
-}
-
-.card {
-background: white;
-border: 1px solid #eadde0;
-border-radius: 16px;
-padding: 18px;
-margin: 12px 0;
-}
-
-h1, h2, h3 {
-color: var(--wine);
-}
-
-.row {
-display: flex;
-gap: 10px;
-flex-wrap: wrap;
-}
-
-.row > * {
-flex: 1;
-min-width: 150px;
-}
-
-input, select, textarea {
-width: 100%;
-padding: 12px;
-border: 1px solid #d9c9ce;
-border-radius: 10px;
-margin: 6px 0 12px;
-}
-
-textarea {
-min-height: 90px;
-}
-
-header {
-background: var(--wine);
-color: white;
-padding: 18px;
-text-align: center;
-}
-
-header h1 {
-color: white;
-margin: 0;
-}
+/* SPLASH SCREEN */
 
 #splash {
-position: fixed;
-inset: 0;
-background: var(--wine);
-display: flex;
-align-items: center;
-justify-content: center;
-text-align: center;
-color: white;
-z-index: 10;
+    position: fixed;
+    inset: 0;
+    background: var(--wine);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    color: white;
+    animation: fadeIn 1s;
 }
 
 .logo {
-width: 118px;
-height: 118px;
-border: 3px dashed var(--gold);
-border-radius: 28px;
-margin: auto;
-display: grid;
-place-items: center;
-color: var(--pink);
-font-size: 82px;
-font-weight: 900;
+    width: 115px;
+    height: 115px;
+    border: 4px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 75px;
+    font-family: Georgia, serif;
+    font-weight: bold;
+    color: var(--pink);
+    text-shadow: 2px 2px var(--gold);
 }
 
-#splash h2 {
-color: white;
-letter-spacing: 5px;
+.logo-small {
+    font-family: Georgia, serif;
+    font-size: 34px;
+    color: var(--pink);
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    padding: 5px 13px;
 }
 
-#authScreen {
-max-width: 520px;
-margin: 30px auto;
+#splash h1 {
+    letter-spacing: 5px;
+    margin-bottom: 5px;
 }
 
-.tabs {
-display: flex;
-gap: 8px;
+#splash p {
+    color: var(--pink);
+    letter-spacing: 3px;
 }
 
-.tabs button {
-flex: 1;
+.loader {
+    width: 120px;
+    height: 4px;
+    background: #ffffff44;
+    margin-top: 25px;
+    overflow: hidden;
+}
+
+.loader::after {
+    content: "";
+    display: block;
+    height: 100%;
+    width: 40%;
+    background: var(--gold);
+    animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+    from { transform: translateX(-120%); }
+    to { transform: translateX(300%); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* AUTHENTICATION */
+
+#auth {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 430.auth-card h2 {
+    color: var(--wine);
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 13px;
+    margin: 8px 0;
+    border: 1px solid #e3c8d0;
+    border-radius: 8px;
+    background: white;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.primary {
+    width: 100%;
+    padding: 14px;
+    background: var(--wine);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+.primary:hover {
+    background: var(--deep);
+}
+
+.secondary {
+    background: var(--pink);
+    color: var(--deep);
+    border: none;
+    padding: 11px;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+
+.switch {
+    color: var(--wine);
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* MAIN APP */
+
+#app {
+    display: none;
+    min-height: 100vh;
+}
+
+header {
+    background: var(--wine);
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.header-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+header h2 {
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+header small {
+    color: var(--pink);
+}
+
+#logout {
+    background: var(--gold);
+    color: var(--deep);
+    padding: 10px 16px;
+    border: none;
+    border-radius: 7px;
+    font-weight: bold;
 }
 
 nav {
-display: flex;
-gap: 8px;
-flex-wrap: wrap;
-background: #f5e9ed;
-padding: 12px;
-border-radius: 14px;
-margin: 14px 0;
+    display: flex;
+    gap: 8px;
+    padding: 12px;
+    background: white;
+    overflow-x: auto;
+    border-bottom: 1px solid #eee;
 }
 
-.tilegrid {
-display: grid;
-grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
-gap: 12px;
+nav button {
+    border: none;
+    padding: 12px 16px;
+    border-radius: 7px;
+    background: #f9e9ef;
+    color: var(--wine);
+    white-space: nowrap;
 }
 
-.tile {
-background: white;
-border: 1px solid #eadde0;
-border-radius: 14px;
-padding: 18px;
-text-align: left;
-color: var(--wine);
+nav button.active {
+    background: var(--wine);
+    color: white;
+}
+
+main {
+    padding: 22px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.welcome {
+    background: linear-gradient(120deg, var(--wine), var(--deep));
+    color: white;
+    padding: 28px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+.welcome h1 {
+    margin-top: 0;
+}
+
+.welcome p {
+    color: var(--pink);
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    margin-bottom: 17px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #52001612;
+}
+
+.card h3 {
+    color: var(--wine);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.stat {
+    background: #fff;
+    padding: 20px;
+    border-left: 4px solid var(--gold);
+    border-radius: 10px;
+}
+
+.stat strong {
+    display: block;
+    font-size: 27px;
+    color: var(--wine);
 }
 
 .badge {
-display: inline-block;
-background: #f7e5ec;
-color: var(--wine);
-padding: 5px 9px;
-border-radius: 20px;
+    display: inline-block;
+    background: var(--pink);
+    color: var(--deep);
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
 }
 
-.post {
-border-left: 4px solid var(--pink);
+.danger {
+    background: #a00020;
+    color: white;
+    border: none;
+    padding: 9px 13px;
+    border-radius: 6px;
 }
 
-.line {
-border-top: 1px solid #eee;
-margin: 12px 0;
+.success {
+    background: #287b4a;
+    color: white;
+    border: none;
+    padding: 9px 13px;
+    border-radius: 6px;
 }
 
 footer {
-text-align: center;
-padding: 25px;
+    text-align: center;
+    padding: 25px;
+    color: #999;
+}
+
+@media(max-width:600px) {
+    header {
+        padding: 12px;
+    }
+
+    header h2 {
+        font-size: 17px;
+    }
+
+    main {
+        padding: 13px;
+    }
+
+    .auth-card {
+        padding: 22px;
+    }
 }
 </style>
 </head>
@@ -224,15 +347,296 @@ padding: 25px;
 <body>
 
 <div id="splash">
-<div>
-<div class="logo">N</div>
-<h2>NYAMZ HUB</h2>
-<h3 style="color:#f4b6cf">COMING SOON</h3>
-<small>Created by Alaine Muthoni</small>
-</div>
+    <div class="logo">N</div>
+    <h1>NYAMZ HUB</h1>
+    <p>LEARN • GROW • ACHIEVE</p>
+    <div class="loader"></div>
+    <small style="margin-top:20px;color:#f4b6cf">
+        Created by Alaine
+    </small>
 </div>
 
+<section id="auth" class="hidden">
+    <div class="auth-card">
+        <div class="logo-small">N</div>
+        <h2 id="authTitle">WELCOME TO NYAMZ HUB</h2>
+        <p id="authDescription">
+            Your learning journey begins here.
+        </p>
+
+        <div id="loginForm">
+            <input id="loginUsername"
+                   placeholder="Username">
+
+            <input id="loginPassword"
+                   type="password"
+                   placeholder="Password">
+
+            <button class="primary" onclick="login()">
+                SIGN IN
+            </button>
+
+            <p>
+                New here?
+                <span class="switch" onclick="showRegister()">
+                    Create account
+                </span>
+            </p>
+        </div>
+
+        <div id="registerForm" class="hidden">
+            <input id="regName" placeholder="Full name">
+            <input id="regUsername" placeholder="Create username">
+
+            <input id="regPassword"
+                   type="password"
+                   placeholder="Create password">
+
+            <select id="regGrade">
+                <option value="">Select your grade</option>
+                <option>Grade 1</option>
+                <option>Grade 2</option>
+                <option>Grade 3</option>
+                <option>Grade 4</option>
+                <option>Grade 5</option>
+                <option>Grade 6</option>
+                <option>Grade 7</option>
+                <option>Grade 8</option>
+                <option>Grade 9</option>
+                <option>Grade 10</option>
+                <option>Grade 11</option>
+                <option>Grade 12</option>
+            </select>
+
+            <button class="primary" onclick="register()">
+                JOIN THE HUB
+            </button>
+
+            <p>
+                Already registered?
+                <span class="switch" onclick="showLogin()">
+                    Sign in
+                </span>
+            </p>
+        </div>
+
+        <div id="adminForm" class="hidden">
+            <input id="adminUsername"
+                   placeholder="Administrator username">
+
+            <input id="adminCode"
+                   type="password"
+                   placeholder="Administrator access code">
+
+            <button class="primary" onclick="adminLogin()">
+                ADMIN SIGN IN
+            </button>
+
+            <p>
+                <span class="switch" onclick="showLogin()">
+                    Back to student login
+                </span>
+            </p>
+        </div>
+
+        <p id="authMessage"></p>
+
+        <button class="secondary" onclick="showAdmin()">
+            ADMINISTRATOR ACCESS
+        </button>
+    </div>
+</section>
+
+<div id="app">
+
 <header>
-<h1>NYAMZ HUB</h1>
-<p>Learn. Connect. Belong.</p>
+    <div class="header-title">
+        <div class="logo-small">N</div>
+        <div>
+            <h2>NYAMZ HUB</h2>
+            <small>LEARN • GROW • ACHIEVE</small>
+        </div>
+    </div>
+
+    <button id="logout" onclick="logout()">
+        LOG OUT
+    </button>
 </header>
+
+<nav id="navigation"></nav>
+<main id="content"></main>
+
+<footer>
+    NYAMZ HUB © 2026
+    <br>
+    Created by Alaine
+</footer>
+
+</div>
+
+<script>
+
+const ADMIN_CODE = "NYAMZ2027";
+const ADMIN_USERNAME = "admin";
+
+const STORAGE_USERS = "nyamz_users_v2";
+const STORAGE_LESSONS = "nyamz_lessons_v2";
+const STORAGE_PROGRESS = "nyamz_progress_v2";
+
+let currentUser = null;
+let currentPage = "home";
+
+let users = JSON.parse(localStorage.getItem(STORAGE_USERS) || "[]");
+let lessons = JSON.parse(localStorage.getItem(STORAGE_LESSONS) || "[]");
+let progress = JSON.parse(localStorage.getItem(STORAGE_PROGRESS) || "{}");
+
+function saveUsers() {
+    localStorage.setItem(STORAGE_USERS, JSON.stringify(users));
+}
+
+function saveLessons() {
+    localStorage.setItem(STORAGE_LESSONS, JSON.stringify(lessons));
+}
+
+function saveProgress() {
+    localStorage.setItem(STORAGE_PROGRESS, JSON.stringify(progress));
+}
+
+window.addEventListener("load", function() {
+    setTimeout(function() {
+        document.getElementById("splash").classList.add("hidden");
+        document.getElementById("auth").classList.remove("hidden");
+    }, 1800);
+});
+
+function showLogin() {
+    document.getElementById("loginForm").classList.remove("hidden");
+    document.getElementById("registerForm").classList.add("hidden");
+    document.getElementById("adminForm").classList.add("hidden");
+    document.getElementById("authTitle").textContent = "WELCOME TO NYAMZ HUB";
+    document.getElementById("authMessage").textContent = "";
+}
+
+function showRegister() {
+    document.getElementById("loginForm").classList.add("hidden");
+    document.getElementById("registerForm").classList.remove("hidden");
+    document.getElementById("adminForm").classList.add("hidden");
+    document.getElementById("authTitle").textContent = "CREATE YOUR ACCOUNT";
+    document.getElementById("authMessage").textContent = "";
+}
+
+function showAdmin() {
+    document.getElementById("loginForm").classList.add("hidden");
+    document.getElementById("registerForm").classList.add("hidden");
+    document.getElementById("adminForm").classList.remove("hidden");
+    document.getElementById("authTitle").textContent = "ADMINISTRATOR PORTAL";
+    document.getElementById("authMessage").textContent = "";
+}
+
+async function register() {
+    const name = document.getElementById("regName").value.trim();
+    const username = document.getElementById("regUsername").value.trim().toLowerCase();
+    const password = document.getElementById("regPassword").value;
+    const grade = document.getElementById("regGrade").value;
+    const message = document.getElementById("authMessage");
+
+    if (!name || !username || !password || !grade) {
+        message.textContent = "Please complete every field.";
+        return;
+    }
+
+    if (password.length < 6) {
+        message.textContent = "Password must contain at least 6 characters.";
+        return;
+    }
+
+    if (users.some(u => u.username === username)) {
+        message.textContent = "That username is already registered.";
+        return;
+    }
+
+    const passwordHash = await hashPassword(password);
+
+    users.push({
+        name,
+        username,
+        passwordHash,
+        grade,
+        role: "student",
+        banned: false,
+        joined: new Date().toLocaleDateString()
+    });
+
+    saveUsers();
+
+    message.textContent = "Account created successfully! Please sign in.";
+
+    document.getElementById("regName").value = "";
+    document.getElementById("regUsername").value = "";
+    document.getElementById("regPassword").value = "";
+
+    setTimeout(showLogin, 1000);
+}
+
+async function hashPassword(password) {
+    const data = new TextEncoder().encode(password);
+    const hash = await crypto.subtle.digest("SHA-256", data);
+
+    return Array.from(new Uint8Array(hash))
+        .map(b => b.toString(16).padStart(2, "0"))
+        .join("");
+}
+
+async function login() {
+    const username = document.getElementById("loginUsername").value.trim().toLowerCase();
+    const password = document.getElementById("loginPassword").value;
+    const message = document.getElementById("authMessage");
+
+    const user = users.find(u => u.username === username);
+
+    if (!user) {
+        message.textContent = "Account not found.";
+        return;
+    }
+
+    const hash = await hashPassword(password);
+
+    if (hash !== user.passwordHash) {
+        message.textContent = "Incorrect password.";
+        return;
+    }
+
+    if (user.banned) {
+        message.textContent = "Your account has been restricted. Contact the administrator.";
+        return;
+    }
+
+    currentUser = user;
+    openApp();
+}
+
+function adminLogin() {
+    const username = document.getElementById("adminUsername").value.trim();
+    const code = document.getElementById("adminCode").value;
+
+    if (username !== ADMIN_USERNAME || code !== ADMIN_CODE) {
+        document.getElementById("authMessage").textContent =
+            "Invalid administrator credentials.";
+        return;
+    }
+
+    currentUser = {
+        name: "Administrator",
+        username: ADMIN_USERNAME,
+        role: "admin"
+    };
+
+    openApp();
+}
+
+function openApp() {
+    document.getElementById("auth").classList.add("hidden");
+    document.getElementById("app")
+</script>
+</body>
+</html>
