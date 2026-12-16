@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>NYAMZ HUB</title>
 
 <style>
@@ -21,18 +22,24 @@ header {
     background: #800020;
     color: white;
     text-align: center;
-    padding: 22px;
+    padding: 25px 15px;
 }
 
 .logo {
-    font-size: 28px;
+    font-size: 30px;
     font-weight: bold;
-    letter-spacing: 2px;
+    letter-spacing: 3px;
 }
 
 .tagline {
-    margin: 8px 0 0;
+    margin: 8px 0;
     color: #f7e8d7;
+}
+
+.creator {
+    font-size: 13px;
+    color: #D4AF77;
+    letter-spacing: 1px;
 }
 
 .welcome {
@@ -41,7 +48,7 @@ header {
 }
 
 .welcome h1 {
-    font-size: 34px;
+    font-size: 32px;
     margin-bottom: 12px;
 }
 
@@ -51,7 +58,7 @@ header {
 }
 
 .buttons {
-    margin-top: 28px;
+    margin-top: 25px;
 }
 
 button {
@@ -106,6 +113,12 @@ input, select {
     display: none;
 }
 
+.message {
+    text-align: center;
+    color: #046B45;
+    font-weight: bold;
+}
+
 footer {
     text-align: center;
     padding: 25px;
@@ -114,10 +127,8 @@ footer {
     margin-top: 35px;
 }
 
-.message {
-    text-align: center;
-    color: #046B45;
-    font-weight: bold;
+footer p {
+    margin: 7px;
 }
 </style>
 </head>
@@ -127,9 +138,11 @@ footer {
 <header>
     <div class="logo">NYAMZ HUB</div>
     <p class="tagline">Learn. Connect. Belong.</p>
+    <p class="creator">Created by Alaine Muthoni</p>
 </header>
 
 <section class="welcome" id="welcome">
+
     <h1>Welcome to NYAMZ HUB!</h1>
 
     <p>
@@ -146,12 +159,15 @@ footer {
             Register
         </button>
     </div>
+
 </section>
 
 <div class="container">
 
     <section id="login" class="card hidden">
+
         <h2>Welcome Back!</h2>
+
         <p>This is a preview. Real accounts aren't available yet.</p>
 
         <button class="primary" onclick="showHome()">
@@ -161,9 +177,11 @@ footer {
         <button class="secondary" onclick="goBack()">
             Back
         </button>
+
     </section>
 
     <section id="register" class="card hidden">
+
         <h2>Join NYAMZ HUB</h2>
 
         <p>Try the registration preview.</p>
@@ -191,6 +209,7 @@ footer {
         </button>
 
         <p class="message" id="registerMessage"></p>
+
     </section>
 
     <section id="home" class="hidden">
@@ -224,11 +243,14 @@ footer {
 </div>
 
 <footer>
+    <p>NYAMZ HUB</p>
+    <p>Learn. Connect. Belong.</p>
+    <p>Created by Alaine Muthoni 💚</p>
     <p>© 2026 NYAMZ HUB</p>
-    <p>Made for students 💚</p>
 </footer>
 
 <script>
+
 function hideAll() {
     document.getElementById("welcome").classList.add("hidden");
     document.getElementById("login").classList.add("hidden");
@@ -257,6 +279,7 @@ function goBack() {
 }
 
 function register() {
+
     const nickname = document.getElementById("nickname").value.trim();
     const grade = document.getElementById("grade").value;
 
@@ -271,7 +294,9 @@ function register() {
 
     setTimeout(showHome, 1200);
 }
+
 </script>
 
 </body>
 </html>
+    
