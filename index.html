@@ -15,6 +15,89 @@ body {
     color: #800020;
 }
 
+/* FIVE-SECOND INTRO SCREEN */
+
+#splashScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #800020;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #FFFFF0;
+    transition: opacity 0.7s ease, visibility 0.7s ease;
+}
+
+#splashScreen.hide {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.splash-monogram {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    border: 3px solid #D4AF77;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 25px;
+    box-shadow: 0 0 20px rgba(212,175,119,0.3);
+}
+
+.splash-monogram::before {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border: 2px dashed #D4AF77;
+    border-radius: 50%;
+}
+
+.splash-monogram::after {
+    content: "✧";
+    position: absolute;
+    top: -15px;
+    right: 12px;
+    color: #D4AF77;
+    font-size: 30px;
+}
+
+.splash-letter {
+    font-family: Georgia, serif;
+    font-size: 95px;
+    font-weight: bold;
+    color: #F4B6CD;
+    text-shadow: 2px 2px 5px #4b0015;
+}
+
+.splash-name {
+    font-family: Georgia, serif;
+    font-size: 28px;
+    letter-spacing: 5px;
+    color: #F4B6CD;
+    margin: 8px;
+}
+
+.splash-coming {
+    color: #D4AF77;
+    font-size: 17px;
+    letter-spacing: 5px;
+    margin-top: 18px;
+}
+
+.splash-creator {
+    color: #FFFFF0;
+    font-size: 13px;
+    margin-top: 30px;
+    letter-spacing: 1px;
+}
+
+/* MAIN WEBSITE */
+
 header {
     background: #800020;
     color: white;
@@ -119,504 +202,24 @@ footer {
 
 <body>
 
+<!-- NYAMZ HUB OPENING SCREEN -->
+
+<div id="splashScreen">
+
+    <div class="splash-monogram">
+        <span class="splash-letter">N</span>
+    </div>
+
+    <div class="splash-name">NYAMZ HUB</div>
+
+    <div class="splash-coming">COMING SOON</div>
+
+    <div class="splash-creator">
+        Created by Alaine Muthoni
+    </div>
+
+</div>
+
 <header>
-    <div class="logo">NYAMZ HUB</div>
-    <p class="tagline">Learn. Connect. Belong.</p>
-    <p class="creator">Created by Alaine Muthoni</p>
-</header>
-
-<main class="container">
-
-<!-- WELCOME -->
-
-<section id="welcome">
-    <div class="card" style="text-align:center;padding:40px 20px;">
-        <h1>Welcome to NYAMZ HUB!</h1>
-        <p>Your digital learning space.</p>
-        <p>Explore. Discover. Understand.</p>
-        <button onclick="show('grades')">START LEARNING →</button>
-    </div>
-
-    <div class="card">
-        <h2>📚 Your Learning Library</h2>
-        <p>Find subjects, explore topics, read notes and test your knowledge.</p>
-    </div>
-</section>
-
-<!-- GRADES -->
-
-<section id="grades" class="hidden">
-    <button onclick="show('welcome')">← Home</button>
-    <h2>Choose Your Grade</h2>
-
-    <button class="item" onclick="chooseGrade(7)">📘 Grade 7</button>
-    <button class="item" onclick="chooseGrade(8)">📗 Grade 8</button>
-    <button class="item" onclick="chooseGrade(9)">📙 Grade 9</button>
-</section>
-
-<!-- SUBJECTS -->
-
-<section id="subjects" class="hidden">
-    <button onclick="show('grades')">← Grades</button>
-    <h2 id="gradeHeading"></h2>
-    <p>Select a learning area.</p>
-    <div id="subjectList"></div>
-</section>
-
-<!-- TOPICS -->
-
-<section id="topics" class="hidden">
-    <button onclick="show('subjects')">← Subjects</button>
-    <h2 id="subjectHeading"></h2>
-    <p>Choose a topic to explore.</p>
-    <div id="topicList"></div>
-</section>
-
-<!-- LESSON -->
-
-<section id="lesson" class="hidden">
-    <button onclick="show('topics')">← Topics</button>
-
-    <h2 id="lessonTitle"></h2>
-
-    <div class="card">
-        <h3>📖 LESSON NOTES</h3>
-        <div id="lessonNotes" class="note"></div>
-
-        <h3>🖼️ DIAGRAMS AND ILLUSTRATIONS</h3>
-        <div id="lessonDiagram" class="diagram"></div>
-
-        <h3>🧠 REMEMBER THIS!</h3>
-        <div id="lessonMemory" class="note"></div>
-
-        <h3>✍️ REVISION QUESTIONS</h3>
-        <div id="lessonRevision" class="note"></div>
-
-        <h3>🎯 PRACTICE QUIZ</h3>
-        <div id="lessonQuiz" class="note"></div>
-
-        <button onclick="checkQuiz()">CHECK ANSWER</button>
-        <p id="quizResult"></p>
-    </div>
-</section>
-
-<!-- OTHER FEATURES -->
-
-<section id="other" class="hidden">
-    <button onclick="show('welcome')">← Home</button>
-    <h2 id="otherTitle"></h2>
-    <div class="card">
-        <p id="otherText"></p>
-    </div>
-</section>
-
-</main>
-
-<footer>
-    <h3 style="color:white;">NYAMZ HUB 💚</h3>
-    <p>Learn. Connect. Belong.</p>
-    <p>Created by Alaine Muthoni</p>
-    <p>© 2026 NYAMZ HUB</p>
-</footer>
-
-<script>
-
-const curriculum = {
-
-7: [
-"English",
-"Kiswahili",
-"Mathematics",
-"Integrated Science",
-"Social Studies",
-"Agriculture",
-"Pre-Technical Studies",
-"Creative Arts and Sports",
-"Christian Religious Education",
-"Hindu Religious Education",
-"Islamic Religious Education",
-"Arabic",
-"French",
-"German",
-"Indigenous Language",
-"Mandarin"
-],
-
-8: [
-"English",
-"Kiswahili",
-"Mathematics",
-"Integrated Science",
-"Social Studies",
-"Agriculture",
-"Pre-Technical Studies",
-"Creative Arts and Sports",
-"Christian Religious Education",
-"Hindu Religious Education",
-"Islamic Religious Education",
-"Arabic",
-"French",
-"German",
-"Indigenous Language",
-"Mandarin"
-],
-
-9: [
-"English",
-"Kiswahili",
-"Mathematics",
-"Integrated Science",
-"Social Studies",
-"Agriculture",
-"Pre-Technical Studies",
-"Creative Arts and Sports",
-"Hindu Religious Education",
-"Islamic Religious Education",
-"Arabic",
-"French",
-"German",
-"Indigenous Language",
-"Mandarin"
-]
-
-};
-
-let currentGrade = 8;
-let currentSubject = "";
-let currentAnswer = "";
-
-const scienceTopics = [
-"Elements and Compounds",
-"Physical and Chemical Changes",
-"Classes of Fire",
-"The Cell",
-"Movement of Materials In and Out of the Cell",
-"Reproduction in Human Beings",
-"Transformation of Energy",
-"Pressure"
-];
-
-const scienceLessons = {
-
-"Elements and Compounds": {
-notes: `
-<strong>What is an element?</strong><br>
-An element is a pure substance made up of only one type of atom.<br><br>
-Examples include oxygen, iron, gold and carbon.<br><br>
-
-<strong>What is a compound?</strong><br>
-A compound is a substance formed when two or more different elements chemically combine.<br><br>
-Examples include water (H₂O), carbon dioxide (CO₂) and sodium chloride (NaCl).<br><br>
-
-<strong>Fun fact:</strong> Water contains hydrogen and oxygen, but water behaves differently from either element on its own!
-`,
-diagram: `
-HYDROGEN + OXYGEN<br>
-↓ Chemical combination<br>
-<strong>WATER (H₂O)</strong>
-`,
-memory: "ELEMENT = one type of atom. COMPOUND = different elements chemically combined.",
-revision: "1. Define an element.<br>2. Define a compound.<br>3. Give two examples of compounds.",
-question: "Which one is a compound?",
-options: ["Gold", "Water", "Oxygen"],
-answer: "Water"
-},
-
-"Physical and Chemical Changes": {
-notes: `
-A physical change affects the appearance or state of a substance without producing a new substance.<br><br>
-
-Examples:<br>
-• Melting ice<br>
-• Cutting paper<br>
-• Dissolving sugar in water<br><br>
-
-A chemical change produces one or more new substances.<br><br>
-
-Examples:<br>
-• Rusting iron<br>
-• Burning wood<br>
-• Cooking an egg
-`,
-diagram: `
-ICE → WATER → WATER VAPOUR<br>
-Physical changes<br><br>
-IRON → RUST<br>
-Chemical change
-`,
-memory: "Physical change: no new substance. Chemical change: a new substance forms.",
-revision: "1. What is a physical change?<br>2. Give two chemical changes.",
-question: "Which is a chemical change?",
-options: ["Melting ice", "Rusting iron", "Cutting paper"],
-answer: "Rusting iron"
-},
-
-"Classes of Fire": {
-notes: `
-Fires are classified according to the materials involved.<br><br>
-
-Class A: Ordinary solid materials such as wood and paper.<br>
-Class B: Flammable liquids.<br>
-Class C: Flammable gases.<br>
-Class D: Combustible metals.<br><br>
-
-Always raise the alarm and move to safety if a fire occurs. Do not attempt to fight a dangerous fire yourself.
-`,
-diagram: `
-CLASS A → Ordinary solids<br>
-CLASS B → Flammable liquids<br>
-CLASS C → Flammable gases<br>
-CLASS D → Combustible metals
-`,
-memory: "Different materials create different fire hazards. Safety comes first.",
-revision: "1. What is a Class A fire?<br>2. Give an example of a Class B fire.",
-question: "Which class involves ordinary solid materials?",
-options: ["Class A", "Class B", "Class D"],
-answer: "Class A"
-},
-
-"The Cell": {
-notes: `
-A cell is the basic structural and functional unit of life.<br><br>
-
-The main parts of a typical cell include:<br><br>
-
-<strong>Cell membrane:</strong> Controls movement of substances into and out of the cell.<br><br>
-
-<strong>Cytoplasm:</strong> Where many cell activities take place.<br><br>
-
-<strong>Nucleus:</strong> Controls cell activities and contains genetic material.<br><br>
-
-Plant cells also have a cell wall, chloroplasts and a large permanent vacuole.
-`,
-diagram: `
-SIMPLIFIED PLANT CELL<br><br>
-┌────────────────────┐<br>
-│ CELL WALL          │<br>
-│  ┌──────────────┐  │<br>
-│  │ Cytoplasm    │  │<br>
-│  │  ● Nucleus   │  │<br>
-│  │  Vacuole     │  │<br>
-│  └──────────────┘  │<br>
-└────────────────────┘
-`,
-memory: "Nucleus = control centre. Cell membrane = gatekeeper. Cytoplasm = activity area.",
-revision: "1. What is a cell?<br>2. State two functions of the cell membrane.<br>3. Name two structures found in plant cells.",
-question: "Which part controls cell activities?",
-options: ["Nucleus", "Cell wall", "Vacuole"],
-answer: "Nucleus"
-},
-
-"Movement of Materials In and Out of the Cell": {
-notes: `
-Cells need substances such as oxygen and water to survive.<br><br>
-
-<strong>Diffusion</strong> is the movement of particles from a region of higher concentration to a region of lower concentration.<br><br>
-
-<strong>Osmosis</strong> is the movement of water molecules through a selectively permeable membrane from a dilute solution to a more concentrated solution.<br><br>
-
-These processes help cells exchange materials with their surroundings.
-`,
-diagram: `
-HIGH CONCENTRATION<br>
-● ● ● ● ● ●<br>
-↓ Diffusion<br>
-LOW CONCENTRATION<br>
-● ●
-`,
-memory: "Diffusion involves particles spreading out. Osmosis involves water moving through a selectively permeable membrane.",
-revision: "1. Define diffusion.<br>2. Define osmosis.",
-question: "What moves during osmosis?",
-options: ["Water molecules", "Sound waves", "Light rays"],
-answer: "Water molecules"
-},
-
-"Reproduction in Human Beings": {
-notes: `
-Reproduction is the biological process through which living organisms produce offspring.<br><br>
-
-In human beings, reproduction involves the male and female reproductive systems.<br><br>
-
-The male reproductive system produces sperm cells. The female reproductive system produces ova (egg cells) and supports the development of a baby during pregnancy.<br><br>
-
-Fertilisation occurs when a sperm cell joins with an egg cell.
-`,
-diagram: `
-SPERM CELL + EGG CELL<br>
-↓<br>
-FERTILISATION<br>
-↓<br>
-ZYGOTE
-`,
-memory: "Fertilisation is the joining of a sperm cell and an egg cell.",
-revision: "1. Define reproduction.<br>2. What is fertilisation?<br>3. What is a zygote?",
-question: "What is the first cell formed after fertilisation called?",
-options: ["Zygote", "Tissue", "Organ"],
-answer: "Zygote"
-},
-
-"Transformation of Energy": {
-notes: `
-Energy transformation is the changing of energy from one form to another.<br><br>
-
-Examples:<br>
-• Electric bulb: Electrical energy → Light and heat energy.<br>
-• Fan: Electrical energy → Movement and sound energy.<br>
-• Solar panel: Light energy → Electrical energy.<br><br>
-
-Energy is not created or destroyed. It changes from one form to another.
-`,
-diagram: `
-ELECTRICAL ENERGY<br>
-↓<br>
-ELECTRIC BULB<br>
-↓<br>
-LIGHT + HEAT ENERGY
-`,
-memory: "Energy changes form. It does not simply disappear.",
-revision: "1. Define energy transformation.<br>2. Give two examples.",
-question: "What energy transformation occurs in a solar panel?",
-options: ["Light to electrical", "Sound to heat", "Heat to sound"],
-answer: "Light to electrical"
-},
-
-"Pressure": {
-notes: `
-Pressure is the force acting per unit area.<br><br>
-
-<strong>Formula:</strong><br>
-Pressure = Force ÷ Area<br><br>
-
-The SI unit of pressure is the pascal (Pa).<br><br>
-
-Pressure increases when force increases, if the area stays the same.<br><br>
-
-Pressure also increases when area decreases, if the force stays the same.<br><br>
-
-Example: A sharp pin has a small tip area, producing greater pressure.
-`,
-diagram: `
-PRESSURE = FORCE ÷ AREA<br><br>
-Same force + smaller area<br>
-= Greater pressure
-`,
-memory: "Smaller area means greater pressure when force stays the same.",
-revision: "1. Define pressure.<br>2. State its SI unit.<br>3. Write the formula.",
-question: "What is the SI unit of pressure?",
-options: ["Pascal", "Metre", "Kilogram"],
-answer: "Pascal"
-}
-
-};
-
-function show(id) {
-    document.querySelectorAll("main > section").forEach(s => {
-        s.classList.add("hidden");
-    });
-
-    document.getElementById(id).classList.remove("hidden");
-    window.scrollTo(0,0);
-}
-
-function chooseGrade(grade) {
-    currentGrade = grade;
-
-    document.getElementById("gradeHeading").textContent =
-        "Grade " + grade + " Learning Areas";
-
-    const list = document.getElementById("subjectList");
-    list.innerHTML = "";
-
-    curriculum[grade].forEach(subject => {
-        const button = document.createElement("button");
-        button.className = "item";
-        button.textContent = "📚 " + subject;
-        button.onclick = () => chooseSubject(subject);
-        list.appendChild(button);
-    });
-
-    show("subjects");
-}
-
-function chooseSubject(subject) {
-    currentSubject = subject;
-
-    document.getElementById("subjectHeading").textContent =
-        "Grade " + currentGrade + " • " + subject;
-
-    const list = document.getElementById("topicList");
-    list.innerHTML = "";
-
-    if (currentGrade === 8 && subject === "Integrated Science") {
-        scienceTopics.forEach(topic => {
-            const button = document.createElement("button");
-            button.className = "item";
-            button.textContent = "🔬 " + topic;
-            button.onclick = () => openLesson(topic);
-            list.appendChild(button);
-        });
-    } else {
-        list.innerHTML = `
-        <div class="card">
-            <h3>📖 Learning content coming soon</h3>
-            <p>Topics and learning materials for this subject are being prepared against the official KICD curriculum.</p>
-            <p>We will add notes, diagrams, revision questions and quizzes here.</p>
-            <a href="https://kicd.ac.ke/cbc-materials/curriculum-designs/junior-school-designs/" target="_blank">
-            View official KICD curriculum designs
-            </a>
-        </div>`;
-    }
-
-    show("topics");
-}
-
-function openLesson(topic) {
-    const lesson = scienceLessons[topic];
-
-    document.getElementById("lessonTitle").textContent = topic;
-    document.getElementById("lessonNotes").innerHTML = lesson.notes;
-    document.getElementById("lessonDiagram").innerHTML = lesson.diagram;
-    document.getElementById("lessonMemory").innerHTML = lesson.memory;
-    document.getElementById("lessonRevision").innerHTML = lesson.revision;
-
-    currentAnswer = lesson.answer;
-
-    let quiz = "<p>" + lesson.question + "</p>";
-
-    lesson.options.forEach(option => {
-        quiz += `
-        <label style="display:block;padding:6px;">
-        <input type="radio" name="quizAnswer" value="${option}">
-        ${option}
-        </label>`;
-    });
-
-    document.getElementById("lessonQuiz").innerHTML = quiz;
-    document.getElementById("quizResult").textContent = "";
-
-    show("lesson");
-}
-
-function checkQuiz() {
-    const answer = document.querySelector('input[name="quizAnswer"]:checked');
-    const result = document.getElementById("quizResult");
-
-    if (!answer) {
-        result.textContent = "Choose an answer first!";
-        return;
-    }
-
-    if (answer.value === currentAnswer) {
-        result.textContent = "🎉 Correct! Excellent work!";
-        result.style.color = "#046B45";
-    } else {
-        result.textContent = "Not quite! Try again.";
-        result.style.color = "#800020";
-    }
-}
-
-</script>
-
-</body>
-</html>
+    <div class="logo
     
