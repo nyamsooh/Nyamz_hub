@@ -6,6 +6,10 @@
 <title>NYAMZ HUB</title>
 
 <style>
+* {
+    box-sizing: border-box;
+}
+
 body {
     margin: 0;
     font-family: Arial, sans-serif;
@@ -17,20 +21,64 @@ header {
     background: #800020;
     color: white;
     text-align: center;
-    padding: 30px 15px;
+    padding: 22px;
 }
 
-header h1 {
-    font-size: 32px;
-    margin: 0;
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    letter-spacing: 2px;
 }
 
-header p {
-    margin-bottom: 0;
+.tagline {
+    margin: 8px 0 0;
+    color: #f7e8d7;
+}
+
+.welcome {
+    text-align: center;
+    padding: 65px 20px 35px;
+}
+
+.welcome h1 {
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.welcome p {
+    color: #66545a;
+    line-height: 1.6;
+}
+
+.buttons {
+    margin-top: 28px;
+}
+
+button {
+    border: none;
+    padding: 14px 25px;
+    border-radius: 9px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 6px;
+}
+
+.primary {
+    background: #046B45;
+    color: white;
+}
+
+.secondary {
+    background: white;
+    color: #800020;
+    border: 2px solid #800020;
 }
 
 .container {
     padding: 20px;
+    max-width: 600px;
+    margin: auto;
 }
 
 .card {
@@ -45,19 +93,31 @@ header p {
     color: #046B45;
 }
 
-button {
-    background: #046B45;
-    color: white;
-    border: none;
-    padding: 12px 20px;
+input, select {
+    width: 100%;
+    padding: 13px;
+    margin: 9px 0;
+    border: 1px solid #ccc;
     border-radius: 8px;
+    font-size: 15px;
+}
+
+.hidden {
+    display: none;
 }
 
 footer {
     text-align: center;
-    padding: 20px;
+    padding: 25px;
     background: #800020;
     color: white;
+    margin-top: 35px;
+}
+
+.message {
+    text-align: center;
+    color: #046B45;
+    font-weight: bold;
 }
 </style>
 </head>
@@ -65,42 +125,153 @@ footer {
 <body>
 
 <header>
-<h1>NYAMZ HUB</h1>
-<p>Learn. Connect. Belong.</p>
+    <div class="logo">NYAMZ HUB</div>
+    <p class="tagline">Learn. Connect. Belong.</p>
 </header>
+
+<section class="welcome" id="welcome">
+    <h1>Welcome to NYAMZ HUB!</h1>
+
+    <p>
+        Your school space for learning, sharing ideas
+        and connecting with classmates.
+    </p>
+
+    <div class="buttons">
+        <button class="primary" onclick="showLogin()">
+            Login
+        </button>
+
+        <button class="secondary" onclick="showRegister()">
+            Register
+        </button>
+    </div>
+</section>
 
 <div class="container">
 
-<div class="card">
-<h2>📚 Class Notes</h2>
-<p>Find and share learning materials.</p>
-<button>Explore</button>
-</div>
+    <section id="login" class="card hidden">
+        <h2>Welcome Back!</h2>
+        <p>This is a preview. Real accounts aren't available yet.</p>
 
-<div class="card">
-<h2>📝 Homework</h2>
-<p>Keep track of your assignments.</p>
-<button>Explore</button>
-</div>
+        <button class="primary" onclick="showHome()">
+            Explore NYAMZ HUB
+        </button>
 
-<div class="card">
-<h2>📢 Announcements</h2>
-<p>Stay updated with school news.</p>
-<button>Explore</button>
-</div>
+        <button class="secondary" onclick="goBack()">
+            Back
+        </button>
+    </section>
 
-<div class="card">
-<h2>💬 Student Community</h2>
-<p>Connect with classmates and make friends.</p>
-<button>Explore</button>
-</div>
+    <section id="register" class="card hidden">
+        <h2>Join NYAMZ HUB</h2>
+
+        <p>Try the registration preview.</p>
+
+        <input
+            type="text"
+            id="nickname"
+            placeholder="Choose a nickname"
+            maxlength="20"
+        >
+
+        <select id="grade">
+            <option value="">Select your grade</option>
+            <option>Grade 7</option>
+            <option>Grade 8</option>
+            <option>Grade 9</option>
+        </select>
+
+        <button class="primary" onclick="register()">
+            Continue
+        </button>
+
+        <button class="secondary" onclick="goBack()">
+            Back
+        </button>
+
+        <p class="message" id="registerMessage"></p>
+    </section>
+
+    <section id="home" class="hidden">
+
+        <div class="card">
+            <h2>📚 Class Notes</h2>
+            <p>Find and explore learning materials.</p>
+            <button class="primary">Explore</button>
+        </div>
+
+        <div class="card">
+            <h2>📝 Homework</h2>
+            <p>Keep track of assignments and schoolwork.</p>
+            <button class="primary">Explore</button>
+        </div>
+
+        <div class="card">
+            <h2>📢 Announcements</h2>
+            <p>Stay updated with important school news.</p>
+            <button class="primary">Explore</button>
+        </div>
+
+        <div class="card">
+            <h2>💬 Student Community</h2>
+            <p>Share ideas, interests and make new friends.</p>
+            <button class="primary">Explore</button>
+        </div>
+
+    </section>
 
 </div>
 
 <footer>
-<p>© 2026 NYAMZ HUB</p>
-<p>Made for students 💚</p>
+    <p>© 2026 NYAMZ HUB</p>
+    <p>Made for students 💚</p>
 </footer>
+
+<script>
+function hideAll() {
+    document.getElementById("welcome").classList.add("hidden");
+    document.getElementById("login").classList.add("hidden");
+    document.getElementById("register").classList.add("hidden");
+    document.getElementById("home").classList.add("hidden");
+}
+
+function showLogin() {
+    hideAll();
+    document.getElementById("login").classList.remove("hidden");
+}
+
+function showRegister() {
+    hideAll();
+    document.getElementById("register").classList.remove("hidden");
+}
+
+function showHome() {
+    hideAll();
+    document.getElementById("home").classList.remove("hidden");
+}
+
+function goBack() {
+    hideAll();
+    document.getElementById("welcome").classList.remove("hidden");
+}
+
+function register() {
+    const nickname = document.getElementById("nickname").value.trim();
+    const grade = document.getElementById("grade").value;
+
+    const message = document.getElementById("registerMessage");
+
+    if (!nickname || !grade) {
+        message.textContent = "Please enter a nickname and select your grade.";
+        return;
+    }
+
+    message.textContent = "Welcome, " + nickname + "!";
+
+    setTimeout(showHome, 1200);
+}
+</script>
 
 </body>
 </html>
