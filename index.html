@@ -3,7 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>NYAMZ HUB</title>
 
 <style>
@@ -18,1080 +17,306 @@ body {
     color: #800020;
 }
 
-.hidden {
-    display: none !important;
+button {
+    border: none;
+    border-radius: 10px;
+    padding: 12px 18px;
+    background: #800020;
+    color: white;
+    cursor: pointer;
+    margin: 5px;
 }
 
-/* INTRO */
+button:hover {
+    opacity: 0.85;
+}
 
-#splashScreen {
+input, select {
+    padding: 12px;
+    border: 1px solid #800020;
+    border-radius: 8px;
+    margin: 7px;
+    width: 85%;
+}
+
+#splash {
     position: fixed;
     inset: 0;
-    z-index: 99999;
     background: #800020;
+    color: #F4B6CD;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    z-index: 1000;
     text-align: center;
-    transition: opacity .7s ease;
+    animation: fadeOut 1s ease 4s forwards;
 }
 
-#splashScreen.hide {
-    opacity: 0;
-    pointer-events: none;
-}
-
-.splash-logo {
-    width: 155px;
-    height: 155px;
-    border: 4px solid #D4AF77;
+.logo {
+    width: 110px;
+    height: 110px;
+    border: 4px dashed #D4AF77;
     border-radius: 50%;
     display: flex;
     justify-content: center;
     align-items: center;
-    position: relative;
-    box-shadow: 0 0 25px #D4AF7766;
-}
-
-.splash-logo:before {
-    content: "";
-    position: absolute;
-    inset: 9px;
-    border: 2px dashed #D4AF77;
-    border-radius: 50%;
-}
-
-.splash-logo span {
-    font-family: Georgia, serif;
-    font-size: 105px;
-    color: #F4B6CD;
+    font-size: 65px;
     font-weight: bold;
 }
 
-.splash-title {
-    color: #F4B6CD;
-    font-family: Georgia, serif;
-    font-size: 28px;
+#splash h1 {
     letter-spacing: 5px;
-    margin-top: 25px;
 }
 
-.coming {
-    color: #D4AF77;
-    letter-spacing: 5px;
-    margin-top: 20px;
-}
-
-.splash-credit {
+#splash p {
     color: white;
-    margin-top: 35px;
-    font-size: 13px;
 }
 
-/* HEADER */
+@keyframes fadeOut {
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
 
 header {
     background: #800020;
     color: white;
     text-align: center;
-    padding: 22px 12px;
+    padding: 22px;
 }
 
-.logo {
-    font-size: 30px;
-    font-weight: bold;
+header h1 {
+    margin: 0;
     letter-spacing: 3px;
 }
 
-.tagline {
-    margin: 7px;
+header p {
+    color: #F4B6CD;
 }
-
-.creator {
-    color: #D4AF77;
-    font-size: 13px;
-}
-
-/* LAYOUT */
 
 .container {
-    max-width: 750px;
+    max-width: 950px;
     margin: auto;
-    padding: 18px;
+    padding: 20px;
 }
 
 .card {
     background: white;
-    padding: 22px;
-    margin: 13px 0;
-    border-radius: 14px;
-    box-shadow: 0 2px 8px #ddd;
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 15px;
+    border: 1px solid #E8C6D1;
+    box-shadow: 0 3px 10px #00000010;
 }
 
-h2, h3 {
-    color: #046B45;
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
 }
 
-button {
-    background: #046B45;
+.tile {
+    background: #800020;
     color: white;
-    border: none;
-    padding: 13px 18px;
-    border-radius: 9px;
-    font-size: 15px;
-    margin: 5px;
+    padding: 25px 10px;
+    border-radius: 15px;
+    text-align: center;
     cursor: pointer;
 }
 
-button:active {
-    transform: scale(.98);
-}
-
-.item {
+.tile span {
     display: block;
-    width: 100%;
-    text-align: left;
-    background: white;
-    color: #800020;
-    border: 1px solid #e2dada;
-    padding: 15px;
-    margin: 9px 0;
-    border-radius: 9px;
+    font-size: 28px;
+    margin-bottom: 8px;
 }
 
-.note {
-    background: #f0f8f2;
-    padding: 16px;
-    border-left: 5px solid #046B45;
-    border-radius: 8px;
-    line-height: 1.7;
-    margin: 12px 0;
+.hidden {
+    display: none !important;
 }
 
-.diagram {
-    background: #fff7e8;
-    padding: 20px;
-    border-radius: 10px;
-    text-align: center;
-    line-height: 2;
-}
-
-input, select {
-    width: 100%;
-    padding: 13px;
-    margin: 9px 0;
-    border: 1px solid #d8c5c5;
-    border-radius: 8px;
-    font-size: 15px;
+.pink {
+    color: #D98AA8;
 }
 
 footer {
-    background: #800020;
-    color: white;
     text-align: center;
-    padding: 22px;
-    margin-top: 30px;
-}
-
-/* SIGN IN */
-
-.auth-card {
-    max-width: 450px;
-    margin: 30px auto;
-    text-align: center;
-}
-
-.auth-logo {
-    font-family: Georgia, serif;
-    font-size: 35px;
+    padding: 25px;
     color: #800020;
-    letter-spacing: 3px;
 }
 
-.switch-text {
-    color: #046B45;
-    cursor: pointer;
-    text-decoration: underline;
+.lesson {
+    line-height: 1.7;
 }
 
+#status {
+    background: #FFF0F5;
+    padding: 12px;
+    border-radius: 10px;
+}
 </style>
 </head>
 
 <body>
 
-<!-- INTRO -->
-
-<div id="splashScreen">
-
-    <div class="splash-logo">
-        <span>N</span>
-    </div>
-
-    <div class="splash-title">NYAMZ HUB</div>
-
-    <div class="coming">COMING SOON</div>
-
-    <div class="splash-credit">
-        Created by Alaine Muthoni
-    </div>
-
+<!-- SPLASH SCREEN -->
+<div id="splash">
+    <div class="logo">N</div>
+    <h1>NYAMZ HUB</h1>
+    <h2>COMING SOON</h2>
+    <p>Created by Alaine Muthoni</p>
 </div>
 
-<!-- SIGN IN -->
-
-<section id="authScreen" class="container hidden">
-
-    <div class="card auth-card">
-
-        <div class="auth-logo">NYAMZ HUB</div>
-
-        <p>Learn. Connect. Belong.</p>
-
-        <h2 id="authHeading">Welcome Back!</h2>
-
-        <div id="loginForm">
-
-            <input
-                type="text"
-                id="loginNickname"
-                placeholder="Enter your nickname"
-                maxlength="25"
-                autocomplete="off"
-            >
-
-            <select id="loginGrade">
-                <option value="">Choose your grade</option>
-                <option value="7">Grade 7</option>
-                <option value="8">Grade 8</option>
-                <option value="9">Grade 9</option>
-            </select>
-
-            <button onclick="signIn()">SIGN IN →</button>
-
-            <p>
-                New here?
-                <span class="switch-text" onclick="showRegister()">
-                    Register
-                </span>
-            </p>
-
-        </div>
-
-        <div id="registerForm" class="hidden">
-
-            <input
-                type="text"
-                id="registerNickname"
-                placeholder="Choose a nickname"
-                maxlength="25"
-                autocomplete="off"
-            >
-
-            <select id="registerGrade">
-                <option value="">Choose your grade</option>
-                <option value="7">Grade 7</option>
-                <option value="8">Grade 8</option>
-                <option value="9">Grade 9</option>
-            </select>
-
-            <button onclick="registerUser()">CREATE PROFILE →</button>
-
-            <p>
-                Already registered?
-                <span class="switch-text" onclick="showLogin()">
-                    Sign in
-                </span>
-            </p>
-
-        </div>
-
-        <p class="creator">Created by Alaine Muthoni</p>
-
-        <p class="small">
-            Demo profile only. No password or private account data is collected.
-        </p>
-
-        <p id="authMessage"></p>
-
-    </div>
-
-</section>
-
-<!-- WEBSITE -->
-
-<div id="website" class="hidden">
-
+<!-- HEADER -->
 <header>
-
-    <div class="logo">NYAMZ HUB</div>
-
-    <p class="tagline">Learn. Connect. Belong.</p>
-
-    <p class="creator">Created by Alaine Muthoni</p>
-
+    <h1>NYAMZ HUB</h1>
+    <p>Learn. Connect. Belong.</p>
 </header>
 
-<main class="container">
-
-<section id="welcome">
-
-    <div class="card" style="text-align:center;padding:40px 20px;">
-
-        <h1 id="welcomeHeading">Welcome to NYAMZ HUB!</h1>
-
-        <p>Your digital learning space.</p>
-
-        <p>Explore. Discover. Understand.</p>
-
-        <button onclick="show('grades')">
-            START LEARNING →
-        </button>
-
-    </div>
+<!-- REGISTRATION -->
+<div class="container" id="auth">
 
     <div class="card">
+        <h2>Welcome to NYAMZ HUB</h2>
+        <p>Your learning journey starts here.</p>
 
-        <h2>📚 Your Learning Library</h2>
+        <input id="nickname" placeholder="Enter your nickname">
 
-        <p>
-            Find subjects, explore topics, read notes
-            and test your knowledge.
-        </p>
+        <select id="grade">
+            <option value="">Choose your grade</option>
+            <option value="7">Grade 7</option>
+            <option value="8">Grade 8</option>
+            <option value="9">Grade 9</option>
+        </select>
 
+        <button onclick="register()">Enter NYAMZ HUB</button>
+
+        <p id="authMessage"></p>
+        <small>Prototype account. Real secure accounts will be added with Firebase.</small>
     </div>
-
-</section>
-
-<section id="grades" class="hidden">
-
-    <button onclick="show('welcome')">← Home</button>
-
-    <h2>Choose Your Grade</h2>
-
-    <button class="item" onclick="chooseGrade(7)">📘 Grade 7</button>
-
-    <button class="item" onclick="chooseGrade(8)">📗 Grade 8</button>
-
-    <button class="item" onclick="chooseGrade(9)">📙 Grade 9</button>
-
-</section>
-
-<section id="subjects" class="hidden">
-
-    <button onclick="show('grades')">← Grades</button>
-
-    <h2 id="gradeHeading"></h2>
-
-    <p>Select a learning area.</p>
-
-    <div id="subjectList"></div>
-
-</section>
-
-<section id="topics" class="hidden">
-
-    <button onclick="show('subjects')">← Subjects</button>
-
-    <h2 id="subjectHeading"></h2>
-
-    <p>Choose a topic to explore.</p>
-
-    <div id="topicList"></div>
-
-</section>
-
-<section id="lesson" class="hidden">
-
-    <button onclick="show('topics')">← Topics</button>
-
-    <h2 id="lessonTitle"></h2>
-
-    <div class="card">
-
-        <h3>📖 LESSON NOTES</h3>
-        <div id="lessonNotes" class="note"></div>
-
-        <h3>🖼️ DIAGRAMS AND ILLUSTRATIONS</h3>
-        <div id="lessonDiagram" class="diagram"></div>
-
-        <h3>🧠 REMEMBER THIS!</h3>
-        <div id="lessonMemory" class="note"></div>
-
-        <h3>✍️ REVISION QUESTIONS</h3>
-        <div id="lessonRevision" class="note"></div>
-
-        <h3>🎯 PRACTICE QUIZ</h3>
-        <div id="lessonQuiz" class="note"></div>
-
-        <button onclick="checkQuiz()">CHECK ANSWER</button>
-
-        <p id="quizResult"></p>
-
-    </div>
-
-</section>
-
-</main>
-
-<footer>
-
-    <h3 style="color:white;">NYAMZ HUB 💚</h3>
-
-    <p>Learn. Connect. Belong.</p>
-
-    <p>Created by Alaine Muthoni</p>
-
-    <p>© 2026 NYAMZ HUB</p>
-
-</footer>
 
 </div>
+
+<!-- MAIN WEBSITE -->
+<div class="container hidden" id="website">
+
+    <h2 id="welcome"></h2>
+    <p id="status">Welcome to your learning dashboard.</p>
+
+    <!-- NORMAL DASHBOARD -->
+    <div id="normalDashboard">
+
+        <h2>Your Dashboard</h2>
+
+        <div class="grid">
+
+            <div class="tile" onclick="openLearning()">
+                <span>📚</span>
+                Learning Centre
+            </div>
+
+            <div class="tile" onclick="showSection('homework')">
+                <span>📝</span>
+                Homework
+            </div>
+
+            <div class="tile" onclick="showSection('progress')">
+                <span>📊</span>
+                My Progress
+            </div>
+
+            <div class="tile" onclick="showSection('community')">
+                <span>💬</span>
+                Community
+            </div>
+
+            <div class="tile" onclick="showSection('announcements')">
+                <span>📢</span>
+                Announcements
+            </div>
+
+            <div class="tile" onclick="showSection('profile')">
+                <span>👤</span>
+                My Profile
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- BANNED DASHBOARD -->
+    <div id="bannedDashboard" class="hidden">
+
+        <div class="card">
+            <h2>📚 Learning Centre</h2>
+            <p>Your learning access remains available.</p>
+            <p>You can continue studying and taking quizzes.</p>
+            <button onclick="openLearning()">Open Lessons</button>
+        </div>
+
+    </div>
+
+    <!-- LEARNING CENTRE -->
+    <div id="learning" class="hidden card">
+
+        <h2>Learning Centre</h2>
+
+        <p id="gradeDisplay"></p>
+
+        <div id="subjectList"></div>
+
+        <div id="topicList"></div>
+
+        <div id="lessonContent" class="lesson"></div>
+
+        <button onclick="backDashboard()">Back to Dashboard</button>
+
+    </div>
+
+    <!-- OTHER SECTIONS -->
+    <div id="otherSections" class="hidden">
+
+        <div class="card">
+            <h2 id="sectionTitle"></h2>
+            <div id="sectionContent"></div>
+            <button onclick="backDashboard()">Back to Dashboard</button>
+        </div>
+
+    </div>
+
+    <!-- ADMIN PANEL -->
+    <div id="adminPanel" class="hidden card">
+
+        <h2>Admin Moderation Panel</h2>
+
+        <p>Prototype controls for testing the dashboard.</p>
+
+        <input id="memberName" placeholder="Enter member nickname">
+
+        <select id="banType">
+            <option value="temporary">Temporary suspension</option>
+            <option value="permanent">Permanent ban</option>
+        </select>
+
+        <button onclick="banMember()">Apply Restriction</button>
+
+        <button onclick="unbanMember()">Restore Member Access</button>
+
+        <p id="adminMessage"></p>
+
+    </div>
+
+    <button onclick="logout()">Log Out</button>
+
+</div>
+
+<footer>
+    <p>NYAMZ HUB © 2026</p>
+    <p>Created by Alaine Muthoni</p>
+</footer>
 
 <script>
 
-/* FIVE SECOND INTRO */
-
-window.addEventListener("load", function() {
-
-    setTimeout(function() {
-
-        const splash = document.getElementById("splashScreen");
-
-        splash.classList.add("hide");
-
-        setTimeout(function() {
-
-            splash.style.display = "none";
-
-            document.getElementById("authScreen")
-                .classList.remove("hidden");
-
-        }, 700);
-
-    }, 5000);
-
-});
-
-/* DEMO PROFILE */
-
-let currentNickname = "";
-let currentGrade = 8;
-
-function showRegister() {
-
-    document.getElementById("loginForm")
-        .classList.add("hidden");
-
-    document.getElementById("registerForm")
-        .classList.remove("hidden");
-
-    document.getElementById("authHeading")
-        .textContent = "Create Your Profile";
-
-    document.getElementById("authMessage")
-        .textContent = "";
-
-}
-
-function showLogin() {
-
-    document.getElementById("registerForm")
-        .classList.add("hidden");
-
-    document.getElementById("loginForm")
-        .classList.remove("hidden");
-
-    document.getElementById("authHeading")
-        .textContent = "Welcome Back!";
-
-    document.getElementById("authMessage")
-        .textContent = "";
-
-}
-
-function registerUser() {
-
-    const nickname =
-        document.getElementById("registerNickname")
-        .value.trim();
-
-    const grade =
-        document.getElementById("registerGrade").value;
-
-    if (!nickname || !grade) {
-
-        document.getElementById("authMessage")
-            .textContent = "Please enter a nickname and choose your grade.";
-
-        return;
-
-    }
-
-    currentNickname = nickname;
-    currentGrade = Number(grade);
-
-    enterWebsite();
-
-}
-
-function signIn() {
-
-    const nickname =
-        document.getElementById("loginNickname")
-        .value.trim();
-
-    const grade =
-        document.getElementById("loginGrade").value;
-
-    if (!nickname || !grade) {
-
-        document.getElementById("authMessage")
-            .textContent = "Please enter your nickname and grade.";
-
-        return;
-
-    }
-
-    currentNickname = nickname;
-    currentGrade = Number(grade);
-
-    enterWebsite();
-
-}
-
-function enterWebsite() {
-
-    document.getElementById("authScreen")
-        .classList.add("hidden");
-
-    document.getElementById("website")
-        .classList.remove("hidden");
-
-    document.getElementById("welcomeHeading")
-        .textContent = "Welcome, " + currentNickname + "!";
-
-}
-
-/* CURRICULUM */
-
-const curriculum = {
-
-7: [
-"English",
-"Kiswahili",
-"Mathematics",
-"Integrated Science",
-"Social Studies",
-"Agriculture",
-"Pre-Technical Studies",
-"Creative Arts and Sports",
-"Christian Religious Education",
-"Hindu Religious Education",
-"Islamic Religious Education",
-"Arabic",
-"French",
-"German",
-"Indigenous Language",
-"Mandarin"
-],
-
-8: [
-"English",
-"Kiswahili",
-"Mathematics",
-"Integrated Science",
-"Social Studies",
-"Agriculture",
-"Pre-Technical Studies",
-"Creative Arts and Sports",
-"Christian Religious Education",
-"Hindu Religious Education",
-"Islamic Religious Education",
-"Arabic",
-"French",
-"German",
-"Indigenous Language",
-"Mandarin"
-],
-
-9: [
-"English",
-"Kiswahili",
-"Mathematics",
-"Integrated Science",
-"Social Studies",
-"Agriculture",
-"Pre-Technical Studies",
-"Creative Arts and Sports",
-"Hindu Religious Education",
-"Islamic Religious Education",
-"Arabic",
-"French",
-"German",
-"Indigenous Language",
-"Mandarin"
-]
-
-};
-
-/* GRADE 8 SCIENCE */
-
-const scienceTopics = [
-
-"Elements and Compounds",
-"Physical and Chemical Changes",
-"Classes of Fire",
-"The Cell",
-"Movement of Materials In and Out of the Cell",
-"Reproduction in Human Beings",
-"Transformation of Energy",
-"Pressure"
-
-];
-
-const scienceLessons = {
-
-"Elements and Compounds": {
-
-notes: `
-<strong>What is an element?</strong><br>
-An element is a pure substance made up of only one type of atom.<br><br>
-
-Examples include oxygen, iron, gold and carbon.<br><br>
-
-<strong>What is a compound?</strong><br>
-A compound is a substance formed when two or more different elements chemically combine.<br><br>
-
-Examples include water (H₂O), carbon dioxide (CO₂) and sodium chloride (NaCl).
-`,
-
-diagram: `
-HYDROGEN + OXYGEN<br>
-↓ Chemical combination<br>
-<strong>WATER (H₂O)</strong>
-`,
-
-memory: "ELEMENT = one type of atom. COMPOUND = different elements chemically combined.",
-
-revision: "1. Define an element.<br>2. Define a compound.<br>3. Give two examples of compounds.",
-
-question: "Which one is a compound?",
-
-options: ["Gold", "Water", "Oxygen"],
-
-answer: "Water"
-
-},
-
-"Physical and Chemical Changes": {
-
-notes: `
-A physical change affects the appearance or state of a substance without producing a new substance.<br><br>
-
-Examples:<br>
-• Melting ice<br>
-• Cutting paper<br>
-• Dissolving sugar in water<br><br>
-
-A chemical change produces one or more new substances.<br><br>
-
-Examples:<br>
-• Rusting iron<br>
-• Burning wood<br>
-• Cooking an egg
-`,
-
-diagram: `
-ICE → WATER → WATER VAPOUR<br>
-Physical changes<br><br>
-IRON → RUST<br>
-Chemical change
-`,
-
-memory: "Physical change: no new substance. Chemical change: a new substance forms.",
-
-revision: "1. What is a physical change?<br>2. Give two chemical changes.",
-
-question: "Which is a chemical change?",
-
-options: ["Melting ice", "Rusting iron", "Cutting paper"],
-
-answer: "Rusting iron"
-
-},
-
-"Classes of Fire": {
-
-notes: `
-Fires are classified according to the materials involved.<br><br>
-
-Class A: Ordinary solid materials such as wood and paper.<br>
-Class B: Flammable liquids.<br>
-Class C: Flammable gases.<br>
-Class D: Combustible metals.<br><br>
-
-Always raise the alarm and move to safety if a fire occurs. Do not attempt to fight a dangerous fire yourself.
-`,
-
-diagram: `
-CLASS A → Ordinary solids<br>
-CLASS B → Flammable liquids<br>
-CLASS C → Flammable gases<br>
-CLASS D → Combustible metals
-`,
-
-memory: "Different materials create different fire hazards. Safety comes first.",
-
-revision: "1. What is a Class A fire?<br>2. Give an example of a Class B fire.",
-
-question: "Which class involves ordinary solid materials?",
-
-options: ["Class A", "Class B", "Class D"],
-
-answer: "Class A"
-
-},
-
-"The Cell": {
-
-notes: `
-A cell is the basic structural and functional unit of life.<br><br>
-
-<strong>Cell membrane:</strong> Controls movement of substances into and out of the cell.<br><br>
-
-<strong>Cytoplasm:</strong> Where many cell activities take place.<br><br>
-
-<strong>Nucleus:</strong> Controls cell activities and contains genetic material.<br><br>
-
-Plant cells also have a cell wall, chloroplasts and a large permanent vacuole.
-`,
-
-diagram: `
-SIMPLIFIED PLANT CELL<br><br>
-┌────────────────────┐<br>
-│ CELL WALL          │<br>
-│  ┌──────────────┐  │<br>
-│  │ Cytoplasm    │  │<br>
-│  │  ● Nucleus   │  │<br>
-│  │  Vacuole     │  │<br>
-│  └──────────────┘  │<br>
-└────────────────────┘
-`,
-
-memory: "Nucleus = control centre. Cell membrane = gatekeeper. Cytoplasm = activity area.",
-
-revision: "1. What is a cell?<br>2. State two functions of the cell membrane.<br>3. Name two structures found in plant cells.",
-
-question: "Which part controls cell activities?",
-
-options: ["Nucleus", "Cell wall", "Vacuole"],
-
-answer: "Nucleus"
-
-},
-
-"Movement of Materials In and Out of the Cell": {
-
-notes: `
-Cells need substances such as oxygen and water to survive.<br><br>
-
-<strong>Diffusion</strong> is the movement of particles from a region of higher concentration to a region of lower concentration.<br><br>
-
-<strong>Osmosis</strong> is the movement of water molecules through a selectively permeable membrane from a dilute solution to a more concentrated solution.<br><br>
-
-These processes help cells exchange materials with their surroundings.
-`,
-
-diagram: `
-HIGH CONCENTRATION<br>
-● ● ● ● ● ●<br>
-↓ Diffusion<br>
-LOW CONCENTRATION<br>
-● ●
-`,
-
-memory: "Diffusion involves particles spreading out. Osmosis involves water moving through a selectively permeable membrane.",
-
-revision: "1. Define diffusion.<br>2. Define osmosis.",
-
-question: "What moves during osmosis?",
-
-options: ["Water molecules", "Sound waves", "Light rays"],
-
-answer: "Water molecules"
-
-},
-
-"Reproduction in Human Beings": {
-
-notes: `
-Reproduction is the biological process through which living organisms produce offspring.<br><br>
-
-In human beings, reproduction involves the male and female reproductive systems.<br><br>
-
-The male reproductive system produces sperm cells. The female reproductive system produces ova (egg cells) and supports the development of a baby during pregnancy.<br><br>
-
-Fertilisation occurs when a sperm cell joins with an egg cell.
-`,
-
-diagram: `
-SPERM CELL + EGG CELL<br>
-↓<br>
-FERTILISATION<br>
-↓<br>
-ZYGOTE
-`,
-
-memory: "Fertilisation is the joining of a sperm cell and an egg cell.",
-
-revision: "1. Define reproduction.<br>2. What is fertilisation?<br>3. What is a zygote?",
-
-question: "What is the first cell formed after fertilisation called?",
-
-options: ["Zygote", "Tissue", "Organ"],
-
-answer: "Zygote"
-
-},
-
-"Transformation of Energy": {
-
-notes: `
-Energy transformation is the changing of energy from one form to another.<br><br>
-
-Examples:<br>
-• Electric bulb: Electrical energy → Light and heat energy.<br>
-• Fan: Electrical energy → Movement and sound energy.<br>
-• Solar panel: Light energy → Electrical energy.<br><br>
-
-Energy is not created or destroyed. It changes from one form to another.
-`,
-
-diagram: `
-ELECTRICAL ENERGY<br>
-↓<br>
-ELECTRIC BULB<br>
-↓<br>
-LIGHT + HEAT ENERGY
-`,
-
-memory: "Energy changes form. It does not simply disappear.",
-
-revision: "1. Define energy transformation.<br>2. Give two examples.",
-
-question: "What energy transformation occurs in a solar panel?",
-
-options: ["Light to electrical", "Sound to heat", "Heat to sound"],
-
-answer: "Light to electrical"
-
-},
-
-"Pressure": {
-
-notes: `
-Pressure is the force acting per unit area.<br><br>
-
-<strong>Formula:</strong><br>
-Pressure = Force ÷ Area<br><br>
-
-The SI unit of pressure is the pascal (Pa).<br><br>
-
-Pressure increases when force increases, if the area stays the same.<br><br>
-
-Pressure also increases when area decreases, if the force stays the same.<br><br>
-
-Example: A sharp pin has a small tip area, producing greater pressure.
-`,
-
-diagram: `
-PRESSURE = FORCE ÷ AREA<br><br>
-Same force + smaller area<br>
-= Greater pressure
-`,
-
-memory: "Smaller area means greater pressure when force stays the same.",
-
-revision: "1. Define pressure.<br>2. State its SI unit.<br>3. Write the formula.",
-
-question: "What is the SI unit of pressure?",
-
-options: ["Pascal", "Metre", "Kilogram"],
-
-answer: "Pascal"
-
-}
-
-};
-
-let currentSubject = "";
-let currentAnswer = "";
-
-function show(id) {
-
-    document.querySelectorAll("#website main > section")
-    .forEach(section => section.classList.add("hidden"));
-
-    document.getElementById(id).classList.remove("hidden");
-
-    window.scrollTo(0,0);
-
-}
-
-function chooseGrade(grade) {
-
-    currentGrade = grade;
-
-    document.getElementById("gradeHeading").textContent =
-        "Grade " + grade + " Learning Areas";
-
-    const list = document.getElementById("subjectList");
-
-    list.innerHTML = "";
-
-    curriculum[grade].forEach(subject => {
-
-        const button = document.createElement("button");
-
-        button.className = "item";
-
-        button.textContent = "📚 " + subject;
-
-        button.onclick = () => chooseSubject(subject);
-
-        list.appendChild(button);
-
-    });
-
-    show("subjects");
-
-}
-
-function chooseSubject(subject) {
-
-    currentSubject = subject;
-
-    document.getElementById("subjectHeading").textContent =
-        "Grade " + currentGrade + " • " + subject;
-
-    const list = document.getElementById("topicList");
-
-    list.innerHTML = "";
-
-    if (currentGrade === 8 && subject === "Integrated Science") {
-
-        scienceTopics.forEach(topic => {
-
-            const button = document.createElement("button");
-
-            button.className = "item";
-
-            button.textContent = "🔬 " + topic;
-
-            button.onclick = () => openLesson(topic);
-
-            list.appendChild(button);
-
-        });
-
-    } else {
-
-        list.innerHTML = `
-        <div class="card">
-
-            <h3>📖 Learning content coming soon</h3>
-
-            <p>
-                Topics and learning materials for this subject
-                are being prepared against the official KICD curriculum.
-            </p>
-
-            <a href="https://kicd.ac.ke/cbc-materials/curriculum-designs/junior-school-designs/"
-            target="_blank">
-                View official KICD curriculum designs
-            </a>
-
-        </div>`;
-
-    }
-
-    show("topics");
-
-}
-
-function openLesson(topic) {
-
-    const lesson = scienceLessons[topic];
-
-    document.getElementById("lessonTitle").textContent = topic;
-
-    document.getElementById("lessonNotes").innerHTML = lesson.notes;
-
-    document.getElementById("lessonDiagram").innerHTML = lesson.diagram;
-
-    document.getElementById("lessonMemory").innerHTML = lesson.memory;
-
-    document.getElementById("lessonRevision").innerHTML = lesson.revision;
-
-    currentAnswer = lesson.answer;
-
-    let quiz = "<p>" + lesson.question + "</p>";
-
-    lesson.options.forEach(option => {
-
-        quiz += `
-        <label style="display:block;padding:6px;">
-
-            <input type="radio" name="quizAnswer" value="${option}">
-
-            ${option}
-
-        </label>`;
-
-    });
-
-    document.getElementById("lessonQuiz").innerHTML = quiz;
-
-    document.getElementById("quizResult").textContent = "";
-
-    show("lesson");
-
-}
-
-function checkQuiz() {
-
-    const answer =
-        document.querySelector('input[name="quizAnswer"]:checked');
-
-    const result = document.getElementById("quizResult");
-
-    if (!answer) {
-
-        result.textContent = "Choose an answer first!";
-
-        return;
-
-    }
-
-    if (answer.value === currentAnswer) {
-
-        result.textContent = "🎉 Correct! Excellent work!";
-
-        result.style.color = "#046B45";
-
-    } else {
-
-        result.textContent = "Not quite! Try again.";
-
-        result.style.color = "#800020";
-
-    }
-
-}
-
-</script>
-
-</body>
-</html>
+// USER
     
