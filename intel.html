@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NYAMZ HUB</title>
+
+<style>
+:root {
+--wine: #800020;
+--deep: #520016;
+--pink: #f4b6cf;
+--gold: #d5ad55;
+--ivory: #fffaf0;
+}
+
+* {
+box-sizing: border-box;
+}
+
+body {
+margin: 0;
+background: var(--ivory);
+color: #29232a;
+font-family: Arial, sans-serif;
+}
+
+button, input, select, textarea {
+font: inherit;
+}
+
+button {
+border: 0;
+border-radius: 10px;
+padding: 11px 15px;
+background: var(--wine);
+color: white;
+cursor: pointer;
+font-weight: bold;
+}
+
+button.secondary {
+background: #eee2e5;
+color: var(--wine);
+}
+
+button.danger {
+background: #9e2424;
+}
+function register() {
+    const nickname = document.getElementById("nickname").value.trim();
+    const grade = document.getElementById("grade").value;
+
+    if (!nickname || !grade) {
+        document.getElementById("authMessage").textContent =
+            "Please enter your nickname and grade.";
+        return;
+    }
+
+    currentNickname = nickname;
+    currentGrade = grade;
+
+    localStorage.setItem("nyamzNickname", nickname);
+    localStorage.setItem("nyamzGrade", grade);
+
+    document.getElementById("auth").classList.add("hidden");
+    document.getElementById("website").classList.remove("hidden");
+
+    document.getElementById("welcome").textContent =
+        "Welcome, " + nickname + "!";
+
+    updateDashboard();
+}
+.hidden {
+display: none !important;
+}
+
+.wrap {
+max-width: 1050px;
+margin: auto;
+padding: 18px;
+}
+
+.card {
+background: white;
+border: 1px solid #eadde0;
+border-radius: 16px;
+padding: 18px;
+margin: 12px 0;
+}
+
+h1, h2, h3 {
+color: var(--wine);
+}
+
+.row {
+display: flex;
+gap: 10px;
+flex-wrap: wrap;
+}
+
+.row > * {
+flex: 1;
+min-width: 150px;
+}
+
+input, select, textarea {
+width: 100%;
+padding: 12px;
+border: 1px solid #d9c9ce;
+border-radius: 10px;
+margin: 6px 0 12px;
+}
+
+textarea {
+min-height: 90px;
+}
+
+header {
+background: var(--wine);
+color: white;
+padding: 18px;
+text-align: center;
+}
+
+header h1 {
+color: white;
+margin: 0;
+}
+
+#splash {
+position: fixed;
+inset: 0;
+background: var(--wine);
+display: flex;
+align-items: center;
+justify-content: center;
+text-align: center;
+color: white;
+z-index: 10;
+}
+
+.logo {
+width: 118px;
+height: 118px;
+border: 3px dashed var(--gold);
+border-radius: 28px;
+margin: auto;
+display: grid;
+place-items: center;
+color: var(--pink);
+font-size: 82px;
+font-weight: 900;
+}
+
+#splash h2 {
+color: white;
+letter-spacing: 5px;
+}
+
+#authScreen {
+max-width: 520px;
+margin: 30px auto;
+}
+
+.tabs {
+display: flex;
+gap: 8px;
+}
+
+.tabs button {
+flex: 1;
+}
+
+nav {
+display: flex;
+gap: 8px;
+flex-wrap: wrap;
+background: #f5e9ed;
+padding: 12px;
+border-radius: 14px;
+margin: 14px 0;
+}
+
+.tilegrid {
+display: grid;
+grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
+gap: 12px;
+}
+
+.tile {
+background: white;
+border: 1px solid #eadde0;
+border-radius: 14px;
+padding: 18px;
+text-align: left;
+color: var(--wine);
+}
+
+.badge {
+display: inline-block;
+background: #f7e5ec;
+color: var(--wine);
+padding: 5px 9px;
+border-radius: 20px;
+}
+
+.post {
+border-left: 4px solid var(--pink);
+}
+
+.line {
+border-top: 1px solid #eee;
+margin: 12px 0;
+}
+
+footer {
+text-align: center;
+padding: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="splash">
+<div>
+<div class="logo">N</div>
+<h2>NYAMZ HUB</h2>
+<h3 style="color:#f4b6cf">COMING SOON</h3>
+<small>Created by Alaine Muthoni</small>
+</div>
+</div>
+
+<header>
+<h1>NYAMZ HUB</h1>
+<p>Learn. Connect. Belong.</p>
+</header>
