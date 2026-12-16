@@ -1,0 +1,1611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NYAMZ HUB | Nyamsooh's Palace</title>
+
+<style>
+:root {
+    --pink:#f8dce9;
+    --green:#78966b;
+    --gold:#c6a35b;
+    --wine:#800020;
+    --blue:#dceeff;
+    --lavender:#eee5ff;
+    --white:#fffafc;
+}
+
+* {box-sizing:border-box}
+
+body {
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:var(--white);
+    color:#443746;
+}
+
+button,input,select,textarea {font:inherit}
+
+button {
+    cursor:pointer;
+    border:0;
+    border-radius:12px;
+    padding:11px 16px;
+    font-weight:bold;
+}
+
+button:disabled {
+    opacity:.5;
+    cursor:not-allowed;
+}
+
+.primary {background:var(--green);color:white}
+.secondary {background:var(--pink);color:#68445b}
+.danger {background:#a83245;color:white}
+
+.hidden {display:none!important}
+
+.screen {
+    display:none;
+    min-height:100vh;
+    padding:25px 16px;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+}
+
+.screen.active {display:flex}
+
+#intro,#welcome {
+    background:var(--pink);
+    text-align:center;
+}
+
+.logo {
+    font-size:clamp(55px,15vw,100px);
+    font-weight:900;
+    color:var(--green);
+    letter-spacing:7px;
+    text-shadow:2px 2px var(--gold);
+}
+
+#welcome h1 {
+    color:var(--green);
+    font-size:clamp(26px,7vw,46px);
+}
+
+.motto {color:#805b70;font-style:italic}
+
+.card {
+    width:min(100%,460px);
+    background:white;
+    padding:25px;
+    border-radius:22px;
+    box-shadow:0 5px 25px #00000012;
+    margin:12px auto;
+}
+
+.card h2 {text-align:center;color:var(--green)}
+
+input,select,textarea {
+    width:100%;
+    padding:13px;
+    border:1px solid #eadce5;
+    border-radius:10px;
+    margin:8px 0 15px;
+    background:white;
+}
+
+textarea {min-height:90px;resize:vertical}
+
+label {font-weight:bold;font-size:14px}
+
+.auth-buttons button {
+    width:100%;
+    margin:6px 0;
+}
+
+#dashboard {
+    display:none;
+    min-height:100vh;
+}
+
+header {
+    background:var(--pink);
+    padding:20px;
+    text-align:center;
+}
+
+header h1 {margin:0;color:var(--green)}
+
+.layout {display:flex;min-height:calc(100vh - 100px)}
+
+.sidebar {
+    width:220px;
+    background:#fff2f7;
+    padding:15px;
+    flex-shrink:0;
+}
+
+.sidebar button {
+    width:100%;
+    text-align:left;
+    margin-bottom:8px;
+    background:transparent;
+    color:#624a59;
+}
+
+.sidebar button:hover,
+.sidebar button.selected {background:var(--pink)}
+
+.content {flex:1;padding:25px;min-width:0}
+
+.panel {display:none}
+.panel.active {display:block}
+
+.panel h2 {color:var(--green)}
+
+.box {
+    background:white;
+    padding:18px;
+    border-radius:15px;
+    box-shadow:0 3px 15px #0000000c;
+    margin-bottom:15px;
+}
+
+.post {
+    border:1px solid #f0e2e9;
+    padding:15px;
+    border-radius:14px;
+    margin-bottom:12px;
+    overflow-wrap:anywhere;
+}
+
+.post small {color:#927b8a}
+
+.post button {margin:5px 3px}
+
+.grade-seven {background:#eaf5ff}
+.grade-eight {background:#edf7e9}
+.grade-nine {background:#f2ecff}
+
+.grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+    gap:12px;
+}
+
+.grade-card {
+    padding:22px;
+    border-radius:16px;
+    text-align:center;
+}
+
+.grade-card button {background:white}
+
+.profile-pic {
+    width:100px;
+    height:100px;
+    border-radius:50%;
+    object-fit:cover;
+    background:var(--pink);
+}
+
+.topic {
+    padding:15px;
+    border:1px solid #eee;
+    border-radius:12px;
+    margin:10px 0;
+}
+
+.admin {border:2px solid var(--gold)}
+
+.badge {
+    display:inline-block;
+    padding:5px 10px;
+    background:var(--pink);
+    border-radius:20px;
+    font-size:12px;
+}
+
+footer {
+    text-align:center;
+    padding:20px;
+    color:#927b8a;
+}
+
+@media(max-width:700px) {
+    .layout {display:block}
+    .sidebar {
+        width:100%;
+        display:flex;
+        overflow-x:auto;
+        gap:6px;
+        padding:10px;
+    }
+    .sidebar button {
+        width:auto;
+        white-space:nowrap;
+        margin:0;
+    }
+    .content {padding:14px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+
+<section id="intro" class="screen active">
+    <div class="logo">NYAMZ</div>
+    <p>Where Good Vibes Meet Great Minds.</p>
+</section>
+
+<section id="welcome" class="screen">
+    <div>
+        <div class="logo" style="font-size:55px">NYAMZ</div>
+        <h1>WELCOME TO NYAMSOOH'S PALACE</h1>
+        <p class="motto">Where Good Vibes Meet Great Minds.</p>
+    </div>
+</section>
+
+<!-- AUTHENTICATION -->
+
+<section id="login" class="screen">
+    <div class="card">
+
+        <h2>WELCOME TO NYAMZ HUB</h2>
+        <p style="text-align:center">Your learning journey starts here.</p>
+
+        <div id="authButtons" class="auth-buttons">
+            <button class="primary" onclick="authForm('signin')">SIGN IN</button>
+            <button class="secondary" onclick="authForm('register')">CREATE ACCOUNT</button>
+            <button onclick="authForm('admin')">ADMINISTRATOR</button>
+        </div>
+
+        <div id="signinForm" class="hidden">
+            <h3>Student Sign In</h3>
+
+            <label>Nickname</label>
+            <input id="loginName" placeholder="Your nickname">
+
+            <label>Password</label>
+            <input id="loginPassword" type="password" placeholder="Password">
+
+            <button class="primary" style="width:100%" onclick="studentLogin()">SIGN IN</button>
+        </div>
+
+        <div id="registerForm" class="hidden">
+            <h3>Create Your Account</h3>
+
+            <label>Nickname</label>
+            <input id="regName" placeholder="Choose a nickname">
+
+            <label>Password</label>
+            <input id="regPassword" type="password" placeholder="Create password">
+
+            <label>Grade</label>
+            <select id="regGrade">
+                <option value="">Choose grade</option>
+                <option value="7">Grade 7</option>
+                <option value="8">Grade 8</option>
+                <option value="9">Grade 9</option>
+            </select>
+
+            <button class="primary" style="width:100%" onclick="register()">JOIN NYAMZ HUB</button>
+        </div>
+
+        <div id="adminForm" class="hidden">
+            <h3>Administrator Login</h3>
+            <input id="adminPassword" type="password" placeholder="Administrator password">
+            <button class="primary" style="width:100%" onclick="adminLogin()">ENTER ADMIN CENTRE</button>
+        </div>
+
+        <button class="secondary" style="width:100%;margin-top:12px" onclick="backAuth()">BACK</button>
+
+        <p id="authError" style="color:red;text-align:center"></p>
+    </div>
+</section>
+
+<!-- DASHBOARD -->
+
+<div id="dashboard">
+
+<header>
+    <h1>NYAMZ HUB</h1>
+    <p id="studentWelcome"></p>
+    <p id="gradeLabel"></p>
+</header>
+
+<div class="layout">
+
+<nav class="sidebar" id="navigation">
+
+    <button onclick="showPanel('home',this)">🏠 Home</button>
+    <button onclick="showPanel('announcements',this)">📢 Announcements</button>
+    <button onclick="showPanel('community',this)">💬 Community</button>
+    <button onclick="showPanel('chat',this)">👥 Group Chat</button>
+    <button onclick="showPanel('learning',this)">📚 Learning Centre</button>
+    <button onclick="showPanel('homework',this)">📝 Homework</button>
+    <button onclick="showPanel('progress',this)">📊 Progress Sheet</button>
+    <button onclick="showPanel('profile',this)">👤 My Profile</button>
+    <button id="adminButton" class="hidden" onclick="showPanel('admin',this)">👑 Admin Centre</button>
+    <button onclick="logout()">🚪 Log Out</button>
+
+</nav>
+
+<main class="content">
+
+<section id="home" class="panel active">
+    <div class="box">
+        <h2>Welcome to your Palace! 🌷</h2>
+        <p>Learn. Connect. Grow. Shine.</p>
+        <p>Your personal learning space awaits.</p>
+    </div>
+
+    <div class="grid">
+        <div class="box">
+            <h3>📚 Learning</h3>
+            <p>Explore your subjects and notes.</p>
+        </div>
+        <div class="box">
+            <h3>📊 Progress</h3>
+            <p id="homeProgress">0 topics completed.</p>
+        </div>
+    </div>
+</section>
+
+<section id="announcements" class="panel">
+    <h2>📢 Announcements</h2>
+    <div id="announcementList"></div>
+</section>
+
+<section id="community" class="panel">
+    <h2>💬 Community</h2>
+
+    <div class="box">
+        <h3>Share with your grade</h3>
+        <textarea id="postText" maxlength="500" placeholder="Write a text-only post..."></textarea>
+        <button class="primary" onclick="createPost()">PUBLISH POST</button>
+    </div>
+
+    <div id="posts"></div>
+</section>
+
+<section id="chat" class="panel">
+    <h2>👥 Grade Group Chat</h2>
+    <div class="box">
+        <div id="messages"></div>
+        <textarea id="chatText" maxlength="500" placeholder="Write a message..."></textarea>
+        <button class="primary" onclick="sendMessage()">SEND</button>
+    </div>
+</section>
+
+<section id="learning" class="panel">
+    <h2>📚 Learning Centre</h2>
+
+    <div class="box">
+        <h3>Your Grade</h3>
+        <div id="topics"></div>
+    </div>
+
+    <div class="box">
+        <h3>Class Notes</h3>
+        <div id="notes">Choose a topic to view notes.</div>
+    </div>
+
+    <div class="box">
+        <h3>Revision Questions</h3>
+        <div id="questions">Choose a topic to view questions.</div>
+    </div>
+</section>
+
+<section id="homework" class="panel">
+    <h2>📝 Homework</h2>
+    <div id="homeworkList"></div>
+</section>
+
+<section id="progress" class="panel">
+    <h2>📊 Progress Sheet</h2>
+
+    <div class="box">
+        <p>Completed topics: <strong id="completed">0</strong></p>
+        <p>Questions attempted: <strong id="attempted">0</strong></p>
+        <p>Homework completed: <strong id="homeworkDone">0</strong></p>
+
+        <div style="height:15px;background:#eee;border-radius:20px">
+            <div id="progressBar" style="height:15px;width:0%;background:#78966b;border-radius:20px"></div>
+        </div>
+
+        <p id="progressPercent">0% progress</p>
+    </div>
+</section>
+
+<section id="profile" class="panel">
+    <h2>👤 My Profile</h2>
+
+    <div class="box">
+        <img id="profilePicture" class="profile-pic" alt="Profile picture">
+
+        <label>Profile picture</label>
+        <input type="file" accept="image/*" onchange="changePicture(event)">
+
+        <p>Nickname: <strong id="profileName"></strong></p>
+        <p>Grade: <strong id="profileGrade"></strong></p>
+        <p>Status: <strong id="accountStatus">Active</strong></p>
+        <p>Topics completed: <strong id="profileProgress">0</strong></p>
+    </div>
+</section>
+
+<section id="admin" class="panel">
+    <h2>👑 Administrator Centre</h2>
+
+    <div id="adminLocked" class="box admin">
+        <h3>Unlock Administration</h3>
+        <input id="adminCode" type="password" placeholder="Administrator password">
+        <button class="primary" onclick="unlockAdmin()">UNLOCK</button>
+        <p id="adminError"></p>
+    </div>
+
+    <div id="adminControls" class="hidden">
+
+        <div class="grid">
+            <div class="box">
+                <h3>Registered Students</h3>
+                <h2 id="memberCount">0</h2>
+            </div>
+
+            <div class="box">
+                <h3>Community Posts</h3>
+                <h2 id="postCount">0</h2>
+            </div>
+
+            <div class="box">
+                <h3>Reports</h3>
+                <h2 id="reportCount">0</h2>
+            </div>
+        </div>
+
+        <div class="box">
+            <h3>Publish Announcement</h3>
+
+            <select id="noticeGrade">
+                <option value="7">Grade 7</option>
+                <option value="8">Grade 8</option>
+                <option value="9">Grade 9</option>
+                <option value="all">All Grades</option>
+            </select>
+
+            <textarea id="noticeText" placeholder="Write announcement..."></textarea>
+            <button class="primary" onclick="publishAnnouncement()">PUBLISH</button>
+        </div>
+
+        <div class="box">
+            <h3>Add Homework</h3>
+
+            <select id="hwGrade">
+                <option value="7">Grade 7</option>
+                <option value="8">Grade 8</option>
+                <option value="9">Grade 9</option>
+            </select>
+
+            <input id="hwSubject" placeholder="Subject">
+            <input id="hwTitle" placeholder="Assignment title">
+            <textarea id="hwDescription" placeholder="Instructions"></textarea>
+
+            <button class="primary" onclick="addHomework()">ADD HOMEWORK</button>
+        </div>
+
+        <div class="box">
+            <h3>Manage Students</h3>
+            <div id="studentList"></div>
+        </div>
+
+        <div class="box">
+            <h3>Community Reports</h3>
+            <div id="reportList"></div>
+        </div>
+
+        <div class="box">
+            <h3>Manage Community Posts</h3>
+            <div id="adminPosts"></div>
+        </div>
+
+        <div class="box">
+            <h3>Student Messages</h3>
+            <div id="adminInbox"></div>
+        </div>
+
+    </div>
+</section>
+
+</main>
+</div>
+</div>
+
+<footer>NYAMZ HUB © 2026 | Nyamsooh's Palace</footer>
+
+<script>
+
+/* =================================
+   CONFIGURATION
+================================= */
+
+// CHANGE THIS BEFORE TESTING.
+const ADMIN_PASSWORD = "CHANGE_THIS_PASSWORD";
+
+const DB = {
+    students:"nyamz_students_v2",
+    posts:"nyamz_posts_v2",
+    messages:"nyamz_chat_v2",
+    notices:"nyamz_notices_v2",
+    reports:"nyamz_reports_v2",
+    homework:"nyamz_homework_v2",
+    inbox:"nyamz_inbox_v2"
+};
+
+function read(key, fallback=[]) {
+    try {
+        return JSON.parse(localStorage.getItem(key)) || fallback;
+    } catch {
+        return fallback;
+    }
+}
+
+function save(key,value) {
+    localStorage.setItem(key,JSON.stringify(value));
+}
+
+let students=read(DB.students);
+let posts=read(DB.posts);
+let messages=read(DB.messages);
+let notices=read(DB.notices);
+let reports=read(DB.reports);
+let homework=read(DB.homework);
+let inbox=read(DB.inbox);
+
+let currentStudent=null;
+let administrator=false;
+let adminUnlocked=false;
+
+/* =================================
+   INTRODUCTION
+================================= */
+
+setTimeout(()=>{
+    document.getElementById("intro").classList.remove("active");
+    document.getElementById("welcome").classList.add("active");
+},2000);
+
+setTimeout(()=>{
+    document.getElementById("welcome").classList.remove("active");
+    document.getElementById("login").classList.add("active");
+},4000);
+
+/* =================================
+   AUTHENTICATION
+================================= */
+
+function authForm(type) {
+
+    document.getElementById("authButtons").classList.add("hidden");
+
+    ["signinForm","registerForm","adminForm"].forEach(id=>
+        document.getElementById(id).classList.add("hidden")
+    );
+
+    document.getElementById(type+"Form").classList.remove("hidden");
+
+    document.getElementById("authError").textContent="";
+}
+
+function backAuth() {
+
+    ["signinForm","registerForm","adminForm"].forEach(id=>
+        document.getElementById(id).classList.add("hidden")
+    );
+
+    document.getElementById("authButtons").classList.remove("hidden");
+
+}
+
+function register() {
+
+    const name=document.getElementById("regName").value.trim();
+    const password=document.getElementById("regPassword").value;
+    const grade=document.getElementById("regGrade").value;
+
+    if(!name||!password||!grade) {
+        return alert("Complete all registration fields.");
+    }
+
+    if(name.length<3||password.length<6) {
+        return alert("Use at least 3 characters for your nickname and 6 for your password.");
+    }
+
+    if(students.some(s=>s.nickname.toLowerCase()===name.toLowerCase())) {
+        return alert("This nickname is already registered.");
+    }
+
+    const student={
+        id:Date.now(),
+        nickname:name,
+        password:password,
+        grade:grade,
+        picture:"",
+        completed:[],
+        attempted:0,
+        homeworkDone:[],
+        ban:null,
+        created:new Date().toLocaleDateString()
+    };
+
+    students.push(student);
+    save(DB.students,students);
+
+    alert("Account created successfully!");
+
+    document.getElementById("loginName").value=name;
+    authForm("signin");
+}
+
+function studentLogin() {
+
+    const name=document.getElementById("loginName").value.trim();
+    const password=document.getElementById("loginPassword").value;
+
+    const student=students.find(s=>
+        s.nickname.toLowerCase()===name.toLowerCase()
+        &&s.password===password
+    );
+
+    if(!student) return alert("Incorrect login details.");
+
+    if(student.ban?.type==="permanent") {
+        return alert("This account has been permanently banned.");
+    }
+
+    if(student.ban?.type==="temporary") {
+
+        if(Date.now()<student.ban.until) {
+            return alert("Your account is temporarily restricted.");
+        }
+
+        student.ban=null;
+        save(DB.students,students);
+    }
+
+    currentStudent=student;
+    administrator=false;
+
+    openDashboard();
+}
+
+function adminLogin() {
+
+    if(document.getElementById("adminPassword").value!==ADMIN_PASSWORD) {
+        return alert("Incorrect administrator password.");
+    }
+
+    administrator=true;
+    currentStudent=null;
+
+    openDashboard();
+}
+
+/* =================================
+   DASHBOARD
+================================= */
+
+function openDashboard() {
+
+    document.getElementById("login").classList.remove("active");
+    document.getElementById("dashboard").style.display="block";
+
+    document.getElementById("adminButton").classList.toggle("hidden",!administrator);
+
+    if(administrator) {
+        document.getElementById("studentWelcome").textContent="Administrator Access";
+        document.getElementById("gradeLabel").textContent="NYAMZ HUB MANAGEMENT";
+        document.getElementById("navigation").classList.add("admin");
+        showPanel("admin");
+        return;
+    }
+
+    document.getElementById("navigation").classList.remove("admin");
+
+    document.getElementById("studentWelcome").textContent=
+        "Welcome, "+currentStudent.nickname+"!";
+
+    document.getElementById("gradeLabel").textContent=
+        "Grade "+currentStudent.grade;
+
+    const dashboard=document.getElementById("dashboard");
+
+    dashboard.classList.remove("grade-seven","grade-eight","grade-nine");
+
+    dashboard.classList.add(
+        currentStudent.grade==="7"?"grade-seven":
+        currentStudent.grade==="8"?"grade-eight":"grade-nine"
+    );
+
+    document.getElementById("profileName").textContent=currentStudent.nickname;
+    document.getElementById("profileGrade").textContent="Grade "+currentStudent.grade;
+
+    document.getElementById("profilePicture").src=
+        currentStudent.picture||"";
+
+    document.getElementById("accountStatus").textContent="Active";
+
+    renderAnnouncements();
+    renderCommunity();
+    renderChat();
+    renderLearning();
+    renderHomework();
+    renderProgress();
+
+    showPanel("home");
+}
+
+function showPanel(id,button) {
+
+    if(!administrator&&isRestricted()&&
+       !["home","learning","progress","profile"].includes(id)) {
+        return alert("Your account currently has learning-only access.");
+    }
+
+    document.querySelectorAll(".panel").forEach(p=>
+        p.classList.remove("active")
+    );
+
+    const target=document.getElementById(id);
+
+    if(!target)return;
+
+    target.classList.add("active");
+
+    document.querySelectorAll(".sidebar button").forEach(b=>
+        b.classList.remove("selected")
+    );
+
+    if(button)button.classList.add("selected");
+
+    if(id==="community")renderCommunity();
+    if(id==="chat")renderChat();
+    if(id==="admin"&&adminUnlocked)renderAdmin();
+    if(id==="homework")renderHomework();
+    if(id==="progress")renderProgress();
+}
+
+function isRestricted() {
+
+    return currentStudent?.ban?.type==="temporary"
+    &&Date.now()<currentStudent.ban.until;
+
+}
+
+function logout() {
+
+    currentStudent=null;
+    administrator=false;
+    adminUnlocked=false;
+
+    document.getElementById("dashboard").style.display="none";
+    document.getElementById("login").classList.add("active");
+
+    document.getElementById("adminControls").classList.add("hidden");
+    document.getElementById("adminLocked").classList.remove("hidden");
+
+    backAuth();
+}
+
+/* =================================
+   ANNOUNCEMENTS
+================================= */
+
+function renderAnnouncements() {
+
+    const list=document.getElementById("announcementList");
+
+    const visible=notices.filter(n=>
+        n.grade==="all"||n.grade===currentStudent.grade
+    );
+
+    list.innerHTML=visible.length?
+        visible.slice().reverse().map(n=>`
+            <div class="box">
+                <span class="badge">NYAMZ HUB NOTICE</span>
+                <p>${escapeHTML(n.text)}</p>
+                <small>${escapeHTML(n.date)}</small>
+            </div>
+        `).join("")
+        :"<p>No announcements yet.</p>";
+}
+
+function publishAnnouncement() {
+
+    const grade=document.getElementById("noticeGrade").value;
+    const text=document.getElementById("noticeText").value.trim();
+
+    if(!text)return alert("Write an announcement.");
+
+    notices.push({
+        id:Date.now(),
+        grade,
+        text,
+        date:new Date().toLocaleString()
+    });
+
+    save(DB.notices,notices);
+
+    document.getElementById("noticeText").value="";
+
+    renderAdmin();
+
+    alert("Announcement published.");
+}
+
+/* =================================
+   COMMUNITY
+================================= */
+
+function createPost() {
+
+    if(isRestricted())return;
+
+    const text=document.getElementById("postText").value.trim();
+
+    if(!text)return alert("Write something first.");
+
+    posts.push({
+        id:Date.now(),
+        nickname:currentStudent.nickname,
+        grade:currentStudent.grade,
+        text,
+        likes:[],
+        comments:[],
+        date:new Date().toLocaleString()
+    });
+
+    save(DB.posts,posts);
+
+    document.getElementById("postText").value="";
+
+    renderCommunity();
+}
+
+function renderCommunity() {
+
+    const container=document.getElementById("posts");
+
+    const visible=posts.filter(p=>
+        p.grade===currentStudent.grade
+        &&!students.some(s=>s.nickname===p.nickname&&s.ban)
+    );
+
+    container.innerHTML=visible.slice().reverse().map(p=>`
+
+        <div class="post">
+
+            <strong>${escapeHTML(p.nickname)}</strong>
+            <small> • Grade ${p.grade}</small>
+
+            <p>${escapeHTML(p.text)}</p>
+
+            <small>${escapeHTML(p.date||"")}</small>
+
+            <br>
+
+            <button class="secondary" onclick="likePost(${p.id})">
+                ❤️ ${p.likes.length}
+            </button>
+
+            <button class="secondary" onclick="commentPost(${p.id})">
+                COMMENT
+            </button>
+
+            <button class="secondary" onclick="reportPost(${p.id})">
+                REPORT
+            </button>
+
+            ${p.comments.map(c=>`
+                <div class="post">
+                    <strong>${escapeHTML(c.nickname)}</strong>
+                    <p>${escapeHTML(c.text)}</p>
+                </div>
+            `).join("")}
+
+        </div>
+
+    `).join("")||"<p>No posts yet. Start the conversation!</p>";
+}
+
+function likePost(id) {
+
+    const p=posts.find(p=>p.id===id);
+    if(!p)return;
+
+    if(!p.likes.includes(currentStudent.nickname)) {
+        p.likes.push(currentStudent.nickname);
+    } else {
+        p.likes=p.likes.filter(n=>n!==currentStudent.nickname);
+    }
+
+    save(DB.posts,posts);
+    renderCommunity();
+}
+
+function commentPost(id) {
+
+    const text=prompt("Write your comment:");
+
+    if(!text?.trim())return;
+
+    const p=posts.find(p=>p.id===id);
+    if(!p)return;
+
+    p.comments.push({
+        nickname:currentStudent.nickname,
+        text:text.trim()
+    });
+
+    save(DB.posts,posts);
+    renderCommunity();
+}
+
+function reportPost(id) {
+
+    if(reports.some(r=>r.post===id&&r.reporter===currentStudent.nickname)) {
+        return alert("You have already reported this post.");
+    }
+
+    reports.push({
+        id:Date.now(),
+        post:id,
+        reporter:currentStudent.nickname
+    });
+
+    save(DB.reports,reports);
+
+    alert("Report submitted for administrator review.");
+}
+
+/* =================================
+   GROUP CHAT
+================================= */
+
+function sendMessage() {
+
+    if(isRestricted())return;
+
+    const text=document.getElementById("chatText").value.trim();
+
+    if(!text)return;
+
+    messages.push({
+        id:Date.now(),
+        nickname:currentStudent.nickname,
+        grade:currentStudent.grade,
+        text,
+        date:new Date().toLocaleTimeString()
+    });
+
+    save(DB.messages,messages);
+
+    document.getElementById("chatText").value="";
+
+    renderChat();
+}
+
+function renderChat() {
+
+    const box=document.getElementById("messages");
+
+    box.innerHTML=messages.filter(m=>
+        m.grade===currentStudent.grade
+        &&!students.some(s=>s.nickname===m.nickname&&s.ban)
+    ).map(m=>`
+
+        <div class="post">
+            <strong>${escapeHTML(m.nickname)}</strong>
+            <p>${escapeHTML(m.text)}</p>
+            <small>${escapeHTML(m.date)}</small>
+        </div>
+
+    `).join("")||"<p>No messages yet.</p>";
+}
+
+/* =================================
+   LEARNING CENTRE
+================================= */
+
+const learningData={
+
+7:{
+"Mathematics":["Numbers","Factors and Multiples","Fractions","Decimals","Geometry"],
+"English":["Grammar","Reading","Writing","Listening and Speaking"],
+"Science":["Living Things","Matter","Energy","Environment"],
+"Social Studies":["Citizenship","Geography","History"],
+"Agriculture":["Soil","Crop Production","Livestock"],
+"Pre-Technical Studies":["Safety","Materials","Design"],
+"Creative Arts and Sports":["Drawing","Music","Physical Education"]
+},
+
+8:{
+"Mathematics":["Numbers","Algebra","Geometry","Measurement"],
+"English":["Grammar","Comprehension","Writing","Literature"],
+"Integrated Science":[
+"Elements and Compounds",
+"Physical and Chemical Changes",
+"Classes of Fire",
+"The Cell",
+"Movement of Materials In and Out of the Cell",
+"Reproduction in Human Beings",
+"Transformation of Energy",
+"Pressure"
+],
+"Social Studies":["Citizenship","History","Geography"],
+"Agriculture":["Crop Production","Soil Management","Livestock"],
+"Pre-Technical Studies":["Materials","Design","Technology"],
+"Creative Arts and Sports":["Art","Music","Physical Education"]
+},
+
+9:{
+"Mathematics":["Algebra","Geometry","Statistics","Measurement"],
+"English":["Grammar","Comprehension","Writing","Literature"],
+"Integrated Science":["Matter","Energy","Living Things","Environment"],
+"Social Studies":["History","Geography","Citizenship"],
+"Agriculture":["Agricultural Production","Soil Management","Livestock"],
+"Pre-Technical Studies":["Technology","Design","Materials"],
+"Creative Arts and Sports":["Art","Music","Physical Education"]
+}
+
+};
+
+const lessonNotes={
+
+"Elements and Compounds":
+"An element is a pure substance containing one type of atom. A compound is formed when two or more elements chemically combine.",
+
+"Physical and Chemical Changes":
+"A physical change does not produce a new substance. A chemical change produces a new substance.",
+
+"Classes of Fire":
+"Fires are grouped according to the materials burning. Appropriate fire safety procedures and suitable extinguishing methods are important.",
+
+"The Cell":
+"The cell is the basic structural and functional unit of living organisms. Cells contain structures that perform different functions.",
+
+"Movement of Materials In and Out of the Cell":
+"Diffusion is the movement of particles from a region of higher concentration to lower concentration. Osmosis is the movement of water through a selectively permeable membrane.",
+
+"Reproduction in Human Beings":
+"Human reproduction involves the male and female reproductive systems and the processes involved in the formation of a new individual.",
+
+"Transformation of Energy":
+"Energy can change from one form to another. For example, an electric bulb transforms electrical energy into light and heat.",
+
+"Pressure":
+"Pressure is force acting perpendicularly per unit area. Its SI unit is the pascal."
+};
+
+const revisionQuestions={
+
+"The Cell":[
+"What is a cell?",
+"Name two structures found in a plant cell.",
+"State one function of the cell membrane."
+],
+
+"Elements and Compounds":[
+"Define an element.",
+"What is a compound?",
+"Give two examples of compounds."
+],
+
+"Physical and Chemical Changes":[
+"What is a physical change?",
+"Explain a chemical change.",
+"Give one example of each."
+],
+
+"Pressure":[
+"Define pressure.",
+"State the SI unit of pressure.",
+"Write the formula used to calculate pressure."
+],
+
+"Transformation of Energy":[
+"What is energy transformation?",
+"Give two examples of energy transformation.",
+"Describe one energy transformation in an electric bulb."
+]
+
+};
+
+function renderLearning() {
+
+    const subjects=learningData[currentStudent.grade];
+
+    const container=document.getElementById("topics");
+
+    container.innerHTML=Object.entries(subjects).map(([subject,topics])=>`
+
+        <div class="topic">
+
+            <h3>${escapeHTML(subject)}</h3>
+
+            ${topics.map(topic=>`
+                <button class="secondary"
+                onclick="openTopic('${encodeURIComponent(subject)}','${encodeURIComponent(topic)}')">
+                    ${escapeHTML(topic)}
+                </button>
+            `).join("")}
+
+        </div>
+
+    `).join("");
+}
+
+function openTopic(subject,topic) {
+
+    subject=decodeURIComponent(subject);
+    topic=decodeURIComponent(topic);
+
+    document.getElementById("notes").innerHTML=`
+        <h3>${escapeHTML(topic)}</h3>
+        <p>${escapeHTML(lessonNotes[topic]||"Detailed notes for this topic will be added to the learning library.")}</p>
+    `;
+
+    const questions=revisionQuestions[topic]||[
+        "Define "+topic+".",
+        "Explain two important points about "+topic+".",
+        "Give two examples related to "+topic+"."
+    ];
+
+    document.getElementById("questions").innerHTML=questions.map((q,i)=>`
+        <div class="topic">
+            <p>${i+1}. ${escapeHTML(q)}</p>
+            <button class="secondary" onclick="attemptQuestion()">MARK ATTEMPTED</button>
+        </div>
+    `).join("")+`
+        <button class="primary" onclick="completeTopic('${encodeURIComponent(topic)}')">
+            MARK TOPIC COMPLETED
+        </button>
+    `;
+}
+
+function attemptQuestion() {
+
+    currentStudent.attempted++;
+
+    updateStudent();
+
+    renderProgress();
+
+}
+
+function completeTopic(topic) {
+
+    topic=decodeURIComponent(topic);
+
+    if(!currentStudent.completed.includes(topic)) {
+        currentStudent.completed.push(topic);
+    }
+
+    updateStudent();
+
+    renderProgress();
+
+    alert("Topic completed successfully!");
+}
+
+function updateStudent() {
+
+    students=students.map(s=>
+        s.id===currentStudent.id?currentStudent:s
+    );
+
+    save(DB.students,students);
+}
+
+/* =================================
+   HOMEWORK
+================================= */
+
+function addHomework() {
+
+    const grade=document.getElementById("hwGrade").value;
+    const subject=document.getElementById("hwSubject").value.trim();
+    const title=document.getElementById("hwTitle").value.trim();
+    const description=document.getElementById("hwDescription").value.trim();
+
+    if(!subject||!title||!description) {
+        return alert("Complete all homework fields.");
+    }
+
+    homework.push({
+        id:Date.now(),
+        grade,
+        subject,
+        title,
+        description
+    });
+
+    save(DB.homework,homework);
+
+    document.getElementById("hwSubject").value="";
+    document.getElementById("hwTitle").value="";
+    document.getElementById("hwDescription").value="";
+
+    renderAdmin();
+
+    alert("Homework added.");
+}
+
+function renderHomework() {
+
+    const list=document.getElementById("homeworkList");
+
+    const assignments=homework.filter(h=>
+        h.grade===currentStudent.grade
+    );
+
+    list.innerHTML=assignments.length?
+        assignments.map(h=>{
+
+            const done=currentStudent.homeworkDone.includes(h.id);
+
+            return `
+                <div class="box">
+                    <h3>${escapeHTML(h.title)}</h3>
+                    <p><b>Subject:</b> ${escapeHTML(h.subject)}</p>
+                    <p>${escapeHTML(h.description)}</p>
+
+                    <span class="badge">${done?"Completed":"Pending"}</span>
+
+                    <br><br>
+
+                    <button class="primary"
+                    onclick="completeHomework(${h.id})"
+                    ${done?"disabled":""}>
+                        ${done?"COMPLETED":"MARK COMPLETED"}
+                    </button>
+                </div>
+            `;
+        }).join("")
+        :"<p>No homework has been assigned yet.</p>";
+}
+
+function completeHomework(id) {
+
+    if(!currentStudent.homeworkDone.includes(id)) {
+        currentStudent.homeworkDone.push(id);
+    }
+
+    updateStudent();
+
+    renderHomework();
+    renderProgress();
+}
+
+/* =================================
+   PROGRESS
+================================= */
+
+function renderProgress() {
+
+    const total=currentStudent.completed.length;
+
+    document.getElementById("completed").textContent=total;
+    document.getElementById("attempted").textContent=currentStudent.attempted;
+    document.getElementById("homeworkDone").textContent=currentStudent.homeworkDone.length;
+
+    const percent=Math.min(100,total*10);
+
+    document.getElementById("progressBar").style.width=percent+"%";
+    document.getElementById("progressPercent").textContent=percent+"% progress";
+
+    document.getElementById("profileProgress").textContent=total;
+    document.getElementById("homeProgress").textContent=total+" topics completed.";
+}
+
+/* =================================
+   PROFILE
+================================= */
+
+function changePicture(event) {
+
+    const file=event.target.files[0];
+
+    if(!file)return;
+
+    if(!file.type.startsWith("image/")) {
+        return alert("Choose a valid image.");
+    }
+
+    if(file.size>500000) {
+        return alert("Please choose an image smaller than 500 KB.");
+    }
+
+    const reader=new FileReader();
+
+    reader.onload=e=>{
+
+        currentStudent.picture=e.target.result;
+
+        updateStudent();
+
+        document.getElementById("profilePicture").src=e.target.result;
+    };
+
+    reader.readAsDataURL(file);
+}
+
+/* =================================
+   ADMINISTRATION
+================================= */
+
+function unlockAdmin() {
+
+    const code=document.getElementById("adminCode").value;
+
+    if(code!==ADMIN_PASSWORD) {
+        return document.getElementById("adminError").textContent="Incorrect password.";
+    }
+
+    adminUnlocked=true;
+
+    document.getElementById("adminLocked").classList.add("hidden");
+    document.getElementById("adminControls").classList.remove("hidden");
+
+    renderAdmin();
+}
+
+function renderAdmin() {
+
+    document.getElementById("memberCount").textContent=students.length;
+    document.getElementById("postCount").textContent=posts.length;
+    document.getElementById("reportCount").textContent=reports.length;
+
+    renderStudents();
+    renderReports();
+    renderAdminPosts();
+    renderInbox();
+}
+
+function renderStudents() {
+
+    document.getElementById("studentList").innerHTML=students.map(s=>`
+
+        <div class="post">
+
+            <h3>${escapeHTML(s.nickname)}</h3>
+
+            <p>Grade ${s.grade}</p>
+            <p>Joined: ${escapeHTML(s.created)}</p>
+            <p>Completed topics: ${s.completed.length}</p>
+            <p>Status: ${s.ban?.type||"Active"}</p>
+
+            ${s.ban?.type==="temporary"?`
+                <p>Suspension expires: ${new Date(s.ban.until).toLocaleString()}</p>
+            `:""}
+
+            <button class="secondary" onclick="suspendStudent(${s.id},1)">1 DAY</button>
+            <button class="secondary" onclick="suspendStudent(${s.id},3)">3 DAYS</button>
+            <button class="secondary" onclick="suspendStudent(${s.id},7)">7 DAYS</button>
+            <button class="secondary" onclick="suspendStudent(${s.id},30)">30 DAYS</button>
+
+            <button class="danger" onclick="permanentBan(${s.id})">
+                PERMANENT BAN
+            </button>
+
+            <button class="primary" onclick="unbanStudent(${s.id})">
+                REMOVE TEMPORARY BAN
+            </button>
+
+        </div>
+
+    `).join("")||"<p>No registered students.</p>";
+}
+
+/* TEMPORARY BAN */
+
+function suspendStudent(id,days) {
+
+    const student=students.find(s=>s.id===id);
+
+    if(!student)return;
+
+    if(!confirm("Temporarily suspend "+student.nickname+" for "+days+" days?"))return;
+
+    student.ban={
+        type:"temporary",
+        until:Date.now()+days*86400000
+    };
+
+    save(DB.students,students);
+
+    renderAdmin();
+}
+
+/* PERMANENT BAN */
+
+function permanentBan(id) {
+
+    const student=students.find(s=>s.id===id);
+
+    if(!student)return;
+
+    if(!confirm("Permanently ban "+student.nickname+"? This action cannot be reversed through this prototype."))return;
+
+    student.ban={
+        type:"permanent"
+    };
+
+    save(DB.students,students);
+
+    renderAdmin();
+}
+
+/* REMOVE TEMPORARY BAN */
+
+function unbanStudent(id) {
+
+    const student=students.find(s=>s.id===id);
+
+    if(!student)return;
+
+    if(student.ban?.type==="permanent") {
+        return alert("Permanent bans cannot be reversed.");
+    }
+
+    student.ban=null;
+
+    save(DB.students,students);
+
+    renderAdmin();
+}
+
+/* REPORTS */
+
+function renderReports() {
+
+    document.getElementById("reportList").innerHTML=reports.map(r=>{
+
+        const post=posts.find(p=>p.id===r.post);
+
+        if(!post)return "";
+
+        return `
+            <div class="post">
+                <p><b>Reported by:</b> ${escapeHTML(r.reporter)}</p>
+                <p><b>Author:</b> ${escapeHTML(post.nickname)}</p>
+                <p>${escapeHTML(post.text)}</p>
+
+                <button class="danger" onclick="deletePost(${post.id})">DELETE POST</button>
+
+                <button class="secondary" onclick="dismissReport(${r.id})">DISMISS REPORT</button>
+            </div>
+        `;
+
+    }).join("")||"<p>No reports to review.</p>";
+}
+
+/* DELETE POST */
+
+function deletePost(id) {
+
+    if(!confirm("Delete this post?"))return;
+
+    posts=posts.filter(p=>p.id!==id);
+    reports=reports.filter(r=>r.post!==id);
+
+    save(DB.posts,posts);
+    save(DB.reports,reports);
+
+    renderAdmin();
+}
+
+/* DISMISS REPORT */
+
+function dismissReport(id) {
+
+    reports=reports.filter(r=>r.id!==id);
+
+    save(DB.reports,reports);
+
+    renderAdmin();
+}
+
+/* ALL COMMUNITY POSTS */
+
+function renderAdminPosts() {
+
+    document.getElementById("adminPosts").innerHTML=posts.map(p=>`
+
+        <div class="post">
+            <strong>${escapeHTML(p.nickname)}</strong>
+            <p>${escapeHTML(p.text)}</p>
+            <button class="danger" onclick="deletePost(${p.id})">DELETE POST</button>
+        </div>
+
+    `).join("")||"<p>No posts.</p>";
+}
+
+/* PRIVATE ADMIN MESSAGES */
+
+function renderInbox() {
+
+    document.getElementById("adminInbox").innerHTML=inbox.map(m=>`
+
+        <div class="post">
+            <h3>${escapeHTML(m.nickname)}</h3>
+            <p>${escapeHTML(m.text)}</p>
+            <p><b>Previous reply:</b> ${escapeHTML(m.reply||"No reply yet")}</p>
+
+            <textarea id="reply${m.id}" placeholder="Write your reply..."></textarea>
+
+            <button class="primary" onclick="replyStudent(${m.id})">SEND REPLY</button>
+        </div>
+
+    `).join("")||"<p>No student messages.</p>";
+}
+
+function replyStudent(id) {
+
+    const message=inbox.find(m=>m.id===id);
+
+    const reply=document.getElementById("reply"+id).value.trim();
+
+    if(!reply)return;
+
+    message.reply=reply;
+
+    save(DB.inbox,inbox);
+
+    renderInbox();
+}
+
+/* STUDENT PRIVATE MESSAGES */
+
+function sendPrivateMessage() {
+
+    if(isRestricted())return;
+
+    const text=prompt("Write a private message to the administrator:");
+
+    if(!text?.trim())return;
+
+    inbox.push({
+        id:Date.now(),
+        nickname:currentStudent.nickname,
+        text:text.trim(),
+        reply:""
+    });
+
+    save(DB.inbox,inbox);
+
+    alert("Message sent.");
+}
+
+/* UTILITIES */
+
+function escapeHTML(text) {
+
+    return String(text).replace(/[&<>"']/g,char=>({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#039;"
+    })[char]);
+
+}
+
+</script>
+
+</body>
+</html>
