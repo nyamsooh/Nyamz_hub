@@ -6,6 +6,15 @@
 <title>NYAMZ HUB</title>
 
 <style>
+:root {
+    --burgundy: #800020;
+    --pink: #F4B6CD;
+    --gold: #D4AF77;
+    --ivory: #FFFFF0;
+    --green: #046B45;
+    --red: #B22222;
+}
+
 * {
     box-sizing: border-box;
 }
@@ -13,55 +22,172 @@
 body {
     margin: 0;
     font-family: Arial, sans-serif;
-    background: #FFFFF0;
-    color: #800020;
+    background: var(--ivory);
+    color: var(--burgundy);
 }
 
 button {
     border: none;
-    border-radius: 10px;
-    padding: 12px 18px;
-    background: #800020;
+    padding: 12px 17px;
+    margin: 5px;
+    border-radius: 9px;
+    background: var(--burgundy);
     color: white;
     cursor: pointer;
-    margin: 5px;
+    font-size: 14px;
 }
 
 button:hover {
-    opacity: 0.85;
+    opacity: .85;
 }
 
-input, select {
+input, select, textarea {
+    width: 100%;
     padding: 12px;
-    border: 1px solid #800020;
+    margin: 7px 0;
+    border: 1px solid var(--gold);
     border-radius: 8px;
-    margin: 7px;
-    width: 85%;
+    font-family: inherit;
+}
+
+textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+header {
+    background: var(--burgundy);
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+header h1 {
+    letter-spacing: 4px;
+    margin: 0;
+}
+
+header p {
+    color: var(--pink);
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 18px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 14px;
+    border: 1px solid #E8C6D1;
+    box-shadow: 0 3px 10px #0000000D;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+}
+
+.tile {
+    background: var(--burgundy);
+    color: white;
+    border-radius: 14px;
+    padding: 24px 10px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.tile span {
+    display: block;
+    font-size: 28px;
+    margin-bottom: 9px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.pink {
+    color: #D98AA8;
+}
+
+.gold {
+    color: var(--gold);
+}
+
+.lesson {
+    line-height: 1.8;
+}
+
+.post {
+    border: 1px solid #E8C6D1;
+    border-radius: 12px;
+    padding: 15px;
+    margin: 15px 0;
+    background: #FFFCFD;
+    overflow-wrap: anywhere;
+}
+
+.post small {
+    color: #777;
+}
+
+.badge {
+    display: inline-block;
+    background: var(--pink);
+    color: var(--burgundy);
+    border-radius: 20px;
+    padding: 5px 10px;
+    font-size: 12px;
+}
+
+.notice {
+    background: #FFF0F5;
+    border-left: 4px solid var(--gold);
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.danger {
+    background: var(--red);
+}
+
+.green {
+    background: var(--green);
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
 }
 
 #splash {
     position: fixed;
     inset: 0;
-    background: #800020;
-    color: #F4B6CD;
+    z-index: 9999;
+    background: var(--burgundy);
+    color: var(--pink);
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    z-index: 1000;
     text-align: center;
-    animation: fadeOut 1s ease 4s forwards;
+    transition: opacity .8s;
 }
 
 .logo {
-    width: 110px;
-    height: 110px;
-    border: 4px dashed #D4AF77;
+    width: 115px;
+    height: 115px;
+    border: 4px dashed var(--gold);
     border-radius: 50%;
     display: flex;
     justify-content: center;
     align-items: center;
-    font-size: 65px;
+    font-size: 75px;
     font-weight: bold;
 }
 
@@ -73,87 +199,24 @@ input, select {
     color: white;
 }
 
-@keyframes fadeOut {
-    to {
-        opacity: 0;
-        visibility: hidden;
-    }
-}
-
-header {
-    background: #800020;
-    color: white;
-    text-align: center;
-    padding: 22px;
-}
-
-header h1 {
-    margin: 0;
-    letter-spacing: 3px;
-}
-
-header p {
-    color: #F4B6CD;
-}
-
-.container {
-    max-width: 950px;
-    margin: auto;
-    padding: 20px;
-}
-
-.card {
-    background: white;
-    padding: 20px;
-    margin: 15px 0;
-    border-radius: 15px;
-    border: 1px solid #E8C6D1;
-    box-shadow: 0 3px 10px #00000010;
-}
-
-.grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: 12px;
-}
-
-.tile {
-    background: #800020;
-    color: white;
-    padding: 25px 10px;
-    border-radius: 15px;
-    text-align: center;
-    cursor: pointer;
-}
-
-.tile span {
-    display: block;
-    font-size: 28px;
-    margin-bottom: 8px;
-}
-
-.hidden {
-    display: none !important;
-}
-
-.pink {
-    color: #D98AA8;
+hr {
+    border: 0;
+    border-top: 1px solid #E8C6D1;
+    margin: 18px 0;
 }
 
 footer {
-    text-align: center;
-    padding: 25px;
-    color: #800020;
+    color: var(--burgundy);
 }
 
-.lesson {
-    line-height: 1.7;
-}
+@media(max-width:500px) {
+    .container {
+        padding: 12px;
+    }
 
-#status {
-    background: #FFF0F5;
-    padding: 12px;
-    border-radius: 10px;
+    .card {
+        padding: 15px;
+    }
 }
 </style>
 </head>
@@ -168,41 +231,68 @@ footer {
     <p>Created by Alaine Muthoni</p>
 </div>
 
-<!-- HEADER -->
 <header>
     <h1>NYAMZ HUB</h1>
     <p>Learn. Connect. Belong.</p>
 </header>
 
-<!-- REGISTRATION -->
+<!-- AUTHENTICATION -->
 <div class="container" id="auth">
 
     <div class="card">
         <h2>Welcome to NYAMZ HUB</h2>
         <p>Your learning journey starts here.</p>
 
-        <input id="nickname" placeholder="Enter your nickname">
+        <div id="registerForm">
+            <h3>Create an account</h3>
 
-        <select id="grade">
-            <option value="">Choose your grade</option>
-            <option value="7">Grade 7</option>
-            <option value="8">Grade 8</option>
-            <option value="9">Grade 9</option>
-        </select>
+            <input id="nickname" placeholder="Choose a nickname">
 
-        <button onclick="register()">Enter NYAMZ HUB</button>
+            <select id="grade">
+                <option value="">Choose your grade</option>
+                <option value="7">Grade 7</option>
+                <option value="8">Grade 8</option>
+                <option value="9">Grade 9</option>
+            </select>
+
+            <button onclick="register()">JOIN THE HUB</button>
+
+            <p>Already have an account?</p>
+            <button onclick="toggleAuth()">Sign In</button>
+        </div>
+
+        <div id="loginForm" class="hidden">
+            <h3>Sign In</h3>
+
+            <input id="loginNickname" placeholder="Your nickname">
+
+            <button onclick="login()">ENTER NYAMZ HUB</button>
+
+            <p>New here?</p>
+            <button onclick="toggleAuth()">Create Account</button>
+        </div>
 
         <p id="authMessage"></p>
-        <small>Prototype account. Real secure accounts will be added with Firebase.</small>
+    </div>
+
+    <div class="card">
+        <h3>Admin Access</h3>
+        <p>Administrator sign-in for demonstration purposes.</p>
+
+        <input id="adminCode" type="password"
+        placeholder="Administrator demo code">
+
+        <button onclick="adminLogin()">ADMIN SIGN IN</button>
     </div>
 
 </div>
 
-<!-- MAIN WEBSITE -->
+<!-- WEBSITE -->
 <div class="container hidden" id="website">
 
     <h2 id="welcome"></h2>
-    <p id="status">Welcome to your learning dashboard.</p>
+
+    <div id="status" class="notice"></div>
 
     <!-- NORMAL DASHBOARD -->
     <div id="normalDashboard">
@@ -212,33 +302,31 @@ footer {
         <div class="grid">
 
             <div class="tile" onclick="openLearning()">
-                <span>📚</span>
-                Learning Centre
+                <span>📚</span>Learning Centre
             </div>
 
             <div class="tile" onclick="showSection('homework')">
-                <span>📝</span>
-                Homework
+                <span>📝</span>Homework
             </div>
 
             <div class="tile" onclick="showSection('progress')">
-                <span>📊</span>
-                My Progress
+                <span>📊</span>My Progress
             </div>
 
             <div class="tile" onclick="showSection('community')">
-                <span>💬</span>
-                Community
+                <span>💬</span>Community
             </div>
 
             <div class="tile" onclick="showSection('announcements')">
-                <span>📢</span>
-                Announcements
+                <span>📢</span>Announcements
+            </div>
+
+            <div class="tile" onclick="showSection('messages')">
+                <span>✉️</span>Messages
             </div>
 
             <div class="tile" onclick="showSection('profile')">
-                <span>👤</span>
-                My Profile
+                <span>👤</span>My Profile
             </div>
 
         </div>
@@ -250,24 +338,32 @@ footer {
 
         <div class="card">
             <h2>📚 Learning Centre</h2>
-            <p>Your learning access remains available.</p>
-            <p>You can continue studying and taking quizzes.</p>
-            <button onclick="openLearning()">Open Lessons</button>
+
+            <p>Your account has restricted communication access.</p>
+
+            <p>You can still:</p>
+
+            <ul>
+                <li>Read lessons and notes.</li>
+                <li>Complete quizzes.</li>
+                <li>Continue learning.</li>
+                <li>View your saved learning progress.</li>
+            </ul>
+
+            <button onclick="openLearning()">OPEN LEARNING CENTRE</button>
         </div>
 
     </div>
 
-    <!-- LEARNING CENTRE -->
-    <div id="learning" class="hidden card">
+    <!-- LEARNING -->
+    <div id="learning" class="card hidden">
 
         <h2>Learning Centre</h2>
 
         <p id="gradeDisplay"></p>
 
         <div id="subjectList"></div>
-
         <div id="topicList"></div>
-
         <div id="lessonContent" class="lesson"></div>
 
         <button onclick="backDashboard()">Back to Dashboard</button>
@@ -278,36 +374,50 @@ footer {
     <div id="otherSections" class="hidden">
 
         <div class="card">
+
             <h2 id="sectionTitle"></h2>
+
             <div id="sectionContent"></div>
+
             <button onclick="backDashboard()">Back to Dashboard</button>
+
         </div>
 
     </div>
 
-    <!-- ADMIN PANEL -->
-    <div id="adminPanel" class="hidden card">
+    <!-- ADMIN DASHBOARD -->
+    <div id="adminDashboard" class="hidden">
 
-        <h2>Admin Moderation Panel</h2>
+        <div class="card">
+            <h2>👑 Administrator Dashboard</h2>
+            <p>NYAMZ HUB management centre.</p>
 
-        <p>Prototype controls for testing the dashboard.</p>
+            <div class="grid">
 
-        <input id="memberName" placeholder="Enter member nickname">
+                <div class="tile" onclick="adminSection('members')">
+                    <span>👥</span>Members
+                </div>
 
-        <select id="banType">
-            <option value="temporary">Temporary suspension</option>
-            <option value="permanent">Permanent ban</option>
-        </select>
+                <div class="tile" onclick="adminSection('moderation')">
+                    <span>🛡️</span>Moderation
+                </div>
 
-        <button onclick="banMember()">Apply Restriction</button>
+                <div class="tile" onclick="adminSection('inbox')">
+                    <span>✉️</span>Student Inbox
+                </div>
 
-        <button onclick="unbanMember()">Restore Member Access</button>
+                <div class="tile" onclick="adminSection('publish')">
+                    <span>📢</span>Publish Announcement
+                </div>
 
-        <p id="adminMessage"></p>
+            </div>
+        </div>
+
+        <div id="adminContent" class="card hidden"></div>
 
     </div>
 
-    <button onclick="logout()">Log Out</button>
+    <button onclick="logout()">LOG OUT</button>
 
 </div>
 
@@ -318,5 +428,161 @@ footer {
 
 <script>
 
-// USER
+/* =================================
+   CONFIGURATION
+================================= */
+
+// DEMO ONLY. NOT SECURE FOR PRODUCTION.
+// Anyone who can inspect this file can see this code.
+const DEMO_ADMIN_CODE = "NYAMZ2027";
+
+let currentUser = null;
+let isAdmin = false;
+
+const STORAGE_KEY = "nyamzHubData";
+
+let data = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
+    users: [],
+    posts: [],
+    messages: [],
+    announcements: [],
+    reports: [],
+    warnings: []
+};
+
+function saveData() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
+
+function getUser(nickname) {
+    return data.users.find(
+        user => user.nickname.toLowerCase() === nickname.toLowerCase()
+    );
+}
+
+function getCurrentUser() {
+    return currentUser && getUser(currentUser.nickname);
+}
+
+function isRestricted(user) {
+    if (!user) return false;
+
+    if (user.banType === "permanent") return true;
+
+    if (user.banType === "temporary") {
+        if (user.banUntil && Date.now() < user.banUntil) {
+            return true;
+        }
+
+        user.banType = null;
+        user.banUntil = null;
+        saveData();
+    }
+
+    return false;
+}
+
+
+/* =================================
+   SPLASH SCREEN
+================================= */
+
+setTimeout(() => {
+    const splash = document.getElementById("splash");
+    splash.style.opacity = "0";
+
+    setTimeout(() => {
+        splash.style.display = "none";
+    }, 800);
+
+}, 5000);
+
+
+/* =================================
+   REGISTRATION AND SIGN IN
+================================= */
+
+function toggleAuth() {
+    document.getElementById("registerForm").classList.toggle("hidden");
+    document.getElementById("loginForm").classList.toggle("hidden");
+
+    document.getElementById("authMessage").textContent = "";
+}
+
+function register() {
+
+    const nickname = document.getElementById("nickname").value.trim();
+    const grade = document.getElementById("grade").value;
+
+    if (!nickname || !grade) {
+        document.getElementById("authMessage").textContent =
+            "Please enter your nickname and grade.";
+        return;
+    }
+
+    if (nickname.length < 2 || nickname.length > 20) {
+        document.getElementById("authMessage").textContent =
+            "Your nickname must be between 2 and 20 characters.";
+        return;
+    }
+
+    if (getUser(nickname)) {
+        document.getElementById("authMessage").textContent =
+            "That nickname is already registered. Please sign in.";
+        return;
+    }
+
+    const user = {
+        nickname: nickname,
+        grade: grade,
+        banType: null,
+        banUntil: null,
+        progress: [],
+        quizScores: [],
+        created: Date.now()
+    };
+
+    data.users.push(user);
+
+    saveData();
+
+    currentUser = user;
+    isAdmin = false;
+
+    enterWebsite();
+}
+
+function login() {
+
+    const nickname = document.getElementById("loginNickname").value.trim();
+
+    const user = getUser(nickname);
+
+    if (!user) {
+        document.getElementById("authMessage").textContent =
+            "Account not found. Please register first.";
+        return;
+    }
+
+    currentUser = user;
+    isAdmin = false;
+
+    enterWebsite();
+}
+
+function adminLogin() {
+
+    const code = document.getElementById("adminCode").value;
+
+    if (code !== DEMO_ADMIN_CODE) {
     
